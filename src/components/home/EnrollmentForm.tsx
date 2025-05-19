@@ -16,8 +16,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { User, Users } from "lucide-react";
 
 const formSchema = z.object({
+  registrationType: z.enum(["individual", "school"], {
+    required_error: "Please select a registration type.",
+  }),
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
   phone: z.string().min(10, { message: "Please enter a valid phone number." }),
@@ -34,6 +39,7 @@ const EnrollmentForm = () => {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      registrationType: "individual",
       name: "",
       email: "",
       phone: "",
@@ -70,6 +76,35 @@ const EnrollmentForm = () => {
           <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 border border-gray-100">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="registrationType"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>Registration Type</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex flex-col space-y-1 sm:flex-row sm:space-y-0 sm:space-x-6"
+                        >
+                          <div className="flex items-center space-x-2 rounded-lg border p-3 cursor-pointer hover:bg-muted/50 transition-colors">
+                            <RadioGroupItem value="individual" id="individual" />
+                            <User className="h-4 w-4 text-primary mr-1" />
+                            <label htmlFor="individual" className="font-medium cursor-pointer">Individual</label>
+                          </div>
+                          <div className="flex items-center space-x-2 rounded-lg border p-3 cursor-pointer hover:bg-muted/50 transition-colors">
+                            <RadioGroupItem value="school" id="school" />
+                            <Users className="h-4 w-4 text-primary mr-1" />
+                            <label htmlFor="school" className="font-medium cursor-pointer">School</label>
+                          </div>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <FormField
                   control={form.control}
                   name="name"
