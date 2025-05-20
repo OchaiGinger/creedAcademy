@@ -1,14 +1,25 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogIn } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+  };
+
+  const handleAuthAction = () => {
+    if (user) {
+      navigate('/dashboard');
+    } else {
+      navigate('/auth/login');
+    }
   };
 
   return (
@@ -30,7 +41,26 @@ const Navbar = () => {
           </nav>
 
           <div className="hidden md:flex items-center space-x-4">
-            <Button className="btn-primary">Enroll Now</Button>
+            <Button 
+              onClick={handleAuthAction} 
+              variant={user ? "outline" : "default"}
+              className={`flex items-center gap-2 ${user ? "border-academy-primary text-academy-primary" : ""}`}
+            >
+              <LogIn className="h-4 w-4" />
+              {user ? 'My Dashboard' : 'Login / Register'}
+            </Button>
+            {user && (
+              <Button 
+                variant="ghost" 
+                onClick={signOut}
+                className="text-gray-600 hover:text-red-600"
+              >
+                Sign Out
+              </Button>
+            )}
+            {!user && (
+              <Button className="btn-primary">Enroll Now</Button>
+            )}
           </div>
 
           <button className="md:hidden" onClick={toggleMenu}>
@@ -47,7 +77,30 @@ const Navbar = () => {
             <Link to="/courses" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>Courses</Link>
             <Link to="/about" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>About</Link>
             <Link to="/contact" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>Contact</Link>
-            <Button className="btn-primary mt-2 w-full">Enroll Now</Button>
+            <Button
+              onClick={() => {
+                handleAuthAction();
+                toggleMenu();
+              }}
+              className="flex items-center gap-2 w-full justify-center"
+            >
+              <LogIn className="h-4 w-4" />
+              {user ? 'My Dashboard' : 'Login / Register'}
+            </Button>
+            {user ? (
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  signOut();
+                  toggleMenu();
+                }}
+                className="text-red-600 border-red-600 hover:bg-red-50 w-full"
+              >
+                Sign Out
+              </Button>
+            ) : (
+              <Button className="btn-primary mt-2 w-full">Enroll Now</Button>
+            )}
           </div>
         </div>
       )}
