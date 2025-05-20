@@ -60,11 +60,12 @@ const EnrollmentForm = () => {
     if (user && userRoles.includes('parent')) {
       const fetchChildAccounts = async () => {
         try {
+          // Updated query to explicitly specify the student profile columns
           const { data, error } = await supabase
             .from('parent_student_relationships')
             .select(`
               student_id,
-              student:student_id (
+              students:profiles!parent_student_relationships_student_id_fkey (
                 id,
                 first_name,
                 last_name
@@ -77,7 +78,7 @@ const EnrollmentForm = () => {
           if (data) {
             const children = data.map(item => ({
               id: item.student_id,
-              name: `${item.student.first_name} ${item.student.last_name}`,
+              name: `${item.students.first_name} ${item.students.last_name}`,
             }));
             
             setChildAccounts(children);
