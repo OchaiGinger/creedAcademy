@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,6 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/components/ui/use-toast";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { User, Users } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
 
 const formSchema = z.object({
   registrationType: z.enum(["individual", "school"], {
@@ -28,6 +30,7 @@ const formSchema = z.object({
   phone: z.string().min(10, { message: "Please enter a valid phone number." }),
   program: z.string().min(1, { message: "Please select a program." }),
   message: z.string().optional(),
+  studentId: z.string().optional(), // For parents selecting a child
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -35,6 +38,9 @@ type FormValues = z.infer<typeof formSchema>;
 const EnrollmentForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { user, userRoles } = useAuth();
+  const [childAccounts, setChildAccounts] = useState<{ id: string; name: string }[]>([]);
+  const [courses, setCourses] = useState<{ id: string; title: string }[]>([]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -45,21 +51,118 @@ const EnrollmentForm = () => {
       phone: "",
       program: "",
       message: "",
+      studentId: "",
     },
   });
 
-  function onSubmit(data: FormValues) {
+  // Fetch user's child accounts if they are a parent
+  useEffect(() => {
+    if (user && userRoles.includes('parent')) {
+      const fetchChildAccounts = async () => {
+        try {
+          const { data, error } = await supabase
+            .from('parent_student_relationships')
+            .select(`
+              student_id,
+              student:student_id (
+                id,
+                first_name,
+                last_name
+              )
+            `)
+            .eq('parent_id', user.id);
+          
+          if (error) throw error;
+          
+          if (data) {
+            const children = data.map(item => ({
+              id: item.student_id,
+              name: `${item.student.first_name} ${item.student.last_name}`,
+            }));
+            
+            setChildAccounts(children);
+          }
+        } catch (error) {
+          console.error('Error fetching child accounts:', error);
+        }
+      };
+      
+      fetchChildAccounts();
+    }
+  }, [user, userRoles]);
+
+  // Fetch available courses
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('courses')
+          .select('id, title')
+          .eq('is_published', true)
+          .order('title');
+        
+        if (error) throw error;
+        
+        if (data) {
+          setCourses(data);
+        }
+      } catch (error) {
+        console.error('Error fetching courses:', error);
+      }
+    };
+    
+    fetchCourses();
+  }, []);
+
+  async function onSubmit(data: FormValues) {
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      console.log(data);
-      setIsSubmitting(false);
+    
+    try {
+      if (!user) {
+        // If not logged in, redirect to registration with form info saved
+        toast({
+          title: "Authentication Required",
+          description: "Please create an account or log in to complete your enrollment.",
+        });
+        
+        // This would typically save form data to localStorage and redirect
+        localStorage.setItem('pendingEnrollment', JSON.stringify(data));
+        window.location.href = '/auth/register';
+        return;
+      }
+      
+      let studentId = user.id;
+      
+      // If parent is enrolling a child
+      if (userRoles.includes('parent') && data.studentId) {
+        studentId = data.studentId;
+      }
+      
+      // Create enrollment
+      const { error } = await supabase
+        .from('enrollments')
+        .insert({
+          student_id: studentId,
+          course_id: data.program,
+        });
+      
+      if (error) throw error;
+      
       toast({
         title: "Enrollment Request Received",
-        description: "We'll contact you shortly with more information.",
+        description: "You have been successfully enrolled in the course!",
       });
+      
       form.reset();
-    }, 1500);
+    } catch (error: any) {
+      toast({
+        title: "Enrollment Failed",
+        description: error.message || "There was a problem with your enrollment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -104,6 +207,34 @@ const EnrollmentForm = () => {
                     </FormItem>
                   )}
                 />
+
+                {/* Show child selection for parents */}
+                {userRoles.includes('parent') && childAccounts.length > 0 && (
+                  <FormField
+                    control={form.control}
+                    name="studentId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Enrolling For</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select a child" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {childAccounts.map((child) => (
+                              <SelectItem key={child.id} value={child.id}>
+                                {child.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
 
                 <FormField
                   control={form.control}
@@ -162,11 +293,21 @@ const EnrollmentForm = () => {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="kids_coding">Kids Coding</SelectItem>
-                          <SelectItem value="web_development">Web Development</SelectItem>
-                          <SelectItem value="mobile_app">Mobile App Development</SelectItem>
-                          <SelectItem value="data_science">Data Science</SelectItem>
-                          <SelectItem value="game_development">Game Development</SelectItem>
+                          {courses.length > 0 ? (
+                            courses.map((course) => (
+                              <SelectItem key={course.id} value={course.id}>
+                                {course.title}
+                              </SelectItem>
+                            ))
+                          ) : (
+                            <>
+                              <SelectItem value="kids_coding">Kids Coding</SelectItem>
+                              <SelectItem value="web_development">Web Development</SelectItem>
+                              <SelectItem value="mobile_app">Mobile App Development</SelectItem>
+                              <SelectItem value="data_science">Data Science</SelectItem>
+                              <SelectItem value="game_development">Game Development</SelectItem>
+                            </>
+                          )}
                         </SelectContent>
                       </Select>
                       <FormMessage />
