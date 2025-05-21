@@ -77,7 +77,7 @@ const StudentDashboard = () => {
                   />
                   <RadialBar
                     background
-                    clockWise
+                    clockwise
                     dataKey="value"
                     cornerRadius={10}
                     fill="#8884d8"

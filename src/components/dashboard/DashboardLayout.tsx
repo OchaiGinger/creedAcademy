@@ -1,4 +1,3 @@
-
 import { ReactNode } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { 
@@ -56,7 +55,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
 
   return (
     <div className="min-h-screen flex w-full bg-gray-50">
-      <Sidebar defaultCollapsed={false} className="border-r border-gray-200">
+      <Sidebar className="border-r border-gray-200">
         <SidebarHeader className="h-14 flex items-center px-4">
           <div className="flex items-center gap-2">
             <div className="bg-academy-primary text-white p-1 rounded">

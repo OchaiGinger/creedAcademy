@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
 const DefaultDashboard = () => {
-  const { profile } = useAuth();
+  const { profile, user } = useAuth();
   
   return (
     <div className="space-y-8">
@@ -45,7 +45,7 @@ const DefaultDashboard = () => {
                     : 'User Profile'}
                 </h4>
                 <p className="text-gray-500 mb-4">
-                  {profile?.email || 'No email provided'}
+                  {user?.email || 'No email provided'}
                 </p>
                 <p className="text-sm text-gray-600 mt-2">
                   Account created on: {new Date().toLocaleDateString()}
