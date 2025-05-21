@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -91,12 +90,10 @@ const CourseUpload = () => {
     try {
       const { data: course, error } = await supabase
         .from("courses")
-        .insert([
-          {
-            ...data,
-            created_by: user.id,
-          },
-        ])
+        .insert({
+          ...data,
+          created_by: user.id,
+        })
         .select()
         .single();
 

@@ -33,7 +33,8 @@ const fallbackCourses = [
     duration: "8 Weeks",
     description: "Create fun animations, stories, and games while learning basic coding concepts through Scratch's visual programming blocks.",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <Code />
+    icon: <Code />,
+    price: "Free"
   },
   {
     title: "Minecraft Modding",
@@ -43,7 +44,8 @@ const fallbackCourses = [
     duration: "10 Weeks",
     description: "Learn Java programming basics by creating custom modifications for Minecraft, bringing your ideas to life in the game.",
     image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <Gamepad2 />
+    icon: <Gamepad2 />,
+    price: "$49.99"
   },
   {
     title: "Web Development Fundamentals",
@@ -53,7 +55,8 @@ const fallbackCourses = [
     duration: "12 Weeks",
     description: "Create your own websites using HTML, CSS, and JavaScript. Learn responsive design principles and build a personal portfolio.",
     image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <BookOpen />
+    icon: <BookOpen />,
+    price: "$59.99"
   },
   {
     title: "App Inventor Workshop",
@@ -63,7 +66,8 @@ const fallbackCourses = [
     duration: "10 Weeks",
     description: "Design and build your own mobile applications for Android using MIT App Inventor with block-based programming.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <Smartphone />
+    icon: <Smartphone />,
+    price: "$49.99"
   },
   {
     title: "Game Design with Python",
@@ -73,7 +77,8 @@ const fallbackCourses = [
     duration: "14 Weeks",
     description: "Learn Python programming language fundamentals while designing and coding your own interactive games.",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <Gamepad2 />
+    icon: <Gamepad2 />,
+    price: "$69.99"
   },
   {
     title: "Junior Data Science",
@@ -83,7 +88,8 @@ const fallbackCourses = [
     duration: "12 Weeks",
     description: "Analyze data, create visualizations, and build basic machine learning models using Python and kid-friendly datasets.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    icon: <Database />
+    icon: <Database />,
+    price: "$79.99"
   }
 ];
 

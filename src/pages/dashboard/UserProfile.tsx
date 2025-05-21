@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -22,6 +21,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+
+// Define a type that extends Profile to include the properties we need
+type ExtendedProfile = {
+  first_name: string | null;
+  last_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  date_of_birth: string | null;
+  id: string;
+  created_at: string;
+  updated_at: string;
+};
 
 const profileSchema = z.object({
   first_name: z.string().min(1, {
@@ -56,12 +67,15 @@ const UserProfile = () => {
 
   useEffect(() => {
     if (profile) {
+      // Cast profile to ExtendedProfile to avoid TypeScript errors
+      const extendedProfile = profile as unknown as ExtendedProfile;
+      
       form.reset({
-        first_name: profile.first_name || "",
-        last_name: profile.last_name || "",
-        avatar_url: profile.avatar_url || "",
-        bio: profile.bio || "",
-        date_of_birth: profile.date_of_birth ? new Date(profile.date_of_birth).toISOString().split('T')[0] : "",
+        first_name: extendedProfile.first_name || "",
+        last_name: extendedProfile.last_name || "",
+        avatar_url: extendedProfile.avatar_url || "",
+        bio: extendedProfile.bio || "",
+        date_of_birth: extendedProfile.date_of_birth ? new Date(extendedProfile.date_of_birth).toISOString().split('T')[0] : "",
       });
       setIsLoading(false);
     }
