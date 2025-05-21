@@ -1,7 +1,9 @@
+
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { BookOpen, Settings, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const DefaultDashboard = () => {
   const { user } = useAuth();
@@ -18,7 +20,9 @@ const DefaultDashboard = () => {
                 Welcome to the CodeFusion Academy dashboard. This is your central hub for managing your learning experience.
               </p>
             </div>
-            <Button className="mt-4 md:mt-0">Complete Your Profile</Button>
+            <Button className="mt-4 md:mt-0" asChild>
+              <Link to="/dashboard/settings">Complete Your Profile</Link>
+            </Button>
           </div>
         </Card>
       </div>
@@ -35,7 +39,9 @@ const DefaultDashboard = () => {
               <p className="text-sm text-gray-500 mb-4">
                 Explore our catalog of courses designed for all skill levels
               </p>
-              <Button variant="outline" className="mt-auto w-full">View Courses</Button>
+              <Button variant="outline" className="mt-auto w-full" asChild>
+                <Link to="/courses">View Courses</Link>
+              </Button>
             </div>
           </Card>
           
@@ -48,7 +54,9 @@ const DefaultDashboard = () => {
               <p className="text-sm text-gray-500 mb-4">
                 Update your profile and manage your account preferences
               </p>
-              <Button variant="outline" className="mt-auto w-full">Go to Settings</Button>
+              <Button variant="outline" className="mt-auto w-full" asChild>
+                <Link to="/dashboard/settings">Go to Settings</Link>
+              </Button>
             </div>
           </Card>
           
@@ -61,7 +69,9 @@ const DefaultDashboard = () => {
               <p className="text-sm text-gray-500 mb-4">
                 Contact our support team for help with any questions
               </p>
-              <Button variant="outline" className="mt-auto w-full">Contact Support</Button>
+              <Button variant="outline" className="mt-auto w-full" asChild>
+                <Link to="/contact">Contact Support</Link>
+              </Button>
             </div>
           </Card>
         </div>
