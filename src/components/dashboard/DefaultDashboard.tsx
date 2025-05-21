@@ -1,134 +1,99 @@
-
 import { Card } from "@/components/ui/card";
-import { AlertCircle, Mail, Phone, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { BookOpen, Settings, Users } from "lucide-react";
 
 const DefaultDashboard = () => {
-  const { profile, user } = useAuth();
-  
+  const { user } = useAuth();
+
   return (
     <div className="space-y-8">
-      <Card className="p-6 border-l-4 border-yellow-400">
-        <div className="flex items-start">
-          <AlertCircle className="h-6 w-6 text-yellow-500 mr-4 flex-shrink-0" />
-          <div>
-            <h2 className="text-lg font-medium text-yellow-700 mb-2">Account Role Not Assigned</h2>
-            <p className="text-yellow-600 mb-4">
-              Your account role hasn't been set up yet. Please contact an administrator to assign a role to your account.
-              Without a role, you won't be able to access most features of the platform.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-4">
-              <Button variant="outline" className="gap-2">
-                <Mail className="h-4 w-4" />
-                Contact Support
-              </Button>
+      <div>
+        <h2 className="text-2xl font-bold mb-6">Welcome to Your Dashboard</h2>
+        <Card className="p-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
+            <div>
+              <h3 className="text-xl font-semibold mb-2">Hello, {user?.email}</h3>
+              <p className="text-gray-600">
+                Welcome to the CodeFusion Academy dashboard. This is your central hub for managing your learning experience.
+              </p>
             </div>
+            <Button className="mt-4 md:mt-0">Complete Your Profile</Button>
           </div>
-        </div>
-      </Card>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 className="text-xl font-semibold mb-4">Your Profile</h3>
-          <Card className="p-6">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <div className="flex-shrink-0">
-                <div className="h-28 w-28 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
-                  <User className="h-12 w-12" />
-                </div>
+        </Card>
+      </div>
+
+      <div>
+        <h3 className="text-xl font-semibold mb-4">Quick Actions</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-6 hover:shadow-md transition-shadow">
+            <div className="flex flex-col items-center text-center">
+              <div className="p-3 bg-blue-100 rounded-full mb-4">
+                <BookOpen className="h-6 w-6 text-blue-600" />
               </div>
-              <div className="flex-1 text-center sm:text-left">
-                <h4 className="text-lg font-medium">
-                  {profile?.first_name 
-                    ? `${profile.first_name} ${profile.last_name || ''}` 
-                    : 'User Profile'}
-                </h4>
-                <p className="text-gray-500 mb-4">
-                  {user?.email || 'No email provided'}
-                </p>
-                <p className="text-sm text-gray-600 mt-2">
-                  Account created on: {new Date().toLocaleDateString()}
-                </p>
-                <Button className="mt-4" variant="outline">
-                  Edit Profile
-                </Button>
-              </div>
+              <h4 className="font-medium mb-2">Browse Courses</h4>
+              <p className="text-sm text-gray-500 mb-4">
+                Explore our catalog of courses designed for all skill levels
+              </p>
+              <Button variant="outline" className="mt-auto w-full">View Courses</Button>
             </div>
           </Card>
-        </div>
-        
-        <div>
-          <h3 className="text-xl font-semibold mb-4">Contact Admin</h3>
-          <Card className="p-6">
-            <p className="text-gray-600 mb-4">
-              Need your role assigned or have questions about your account? Please contact our administration team:
-            </p>
-            <ul className="space-y-4">
-              <li className="flex items-center">
-                <Mail className="h-5 w-5 text-gray-600 mr-3" />
-                <span>admin@codefusionacademy.com</span>
-              </li>
-              <li className="flex items-center">
-                <Phone className="h-5 w-5 text-gray-600 mr-3" />
-                <span>(555) 123-4567</span>
-              </li>
-            </ul>
-            <div className="mt-6">
-              <Button className="w-full">Request Role Assignment</Button>
+          
+          <Card className="p-6 hover:shadow-md transition-shadow">
+            <div className="flex flex-col items-center text-center">
+              <div className="p-3 bg-purple-100 rounded-full mb-4">
+                <Settings className="h-6 w-6 text-purple-600" />
+              </div>
+              <h4 className="font-medium mb-2">Account Settings</h4>
+              <p className="text-sm text-gray-500 mb-4">
+                Update your profile and manage your account preferences
+              </p>
+              <Button variant="outline" className="mt-auto w-full">Go to Settings</Button>
+            </div>
+          </Card>
+          
+          <Card className="p-6 hover:shadow-md transition-shadow">
+            <div className="flex flex-col items-center text-center">
+              <div className="p-3 bg-green-100 rounded-full mb-4">
+                <Users className="h-6 w-6 text-green-600" />
+              </div>
+              <h4 className="font-medium mb-2">Get Support</h4>
+              <p className="text-sm text-gray-500 mb-4">
+                Contact our support team for help with any questions
+              </p>
+              <Button variant="outline" className="mt-auto w-full">Contact Support</Button>
             </div>
           </Card>
         </div>
       </div>
-      
+
       <div>
-        <h3 className="text-xl font-semibold mb-4">Available Roles</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <RoleCard
-            title="Student"
-            description="Access courses, track progress, and take assessments"
-            features={["Join courses", "Track progress", "Take quizzes", "Earn certificates"]}
-          />
-          <RoleCard
-            title="Parent"
-            description="Monitor your children's progress and manage their accounts"
-            features={["View children's progress", "Receive reports", "Communicate with instructors"]}
-          />
-          <RoleCard
-            title="Instructor"
-            description="Create courses, manage content, and mentor students"
-            features={["Create courses", "Grade assignments", "Mentor students", "Analytics access"]}
-          />
-          <RoleCard
-            title="Admin"
-            description="Full platform management and oversight privileges"
-            features={["Manage users", "System configuration", "Financial reports", "Full access"]}
-          />
-        </div>
+        <h3 className="text-xl font-semibold mb-4">Getting Started</h3>
+        <Card className="p-6">
+          <ol className="space-y-4 list-decimal list-inside">
+            <li className="pb-4 border-b border-gray-100">
+              <span className="font-medium">Complete your profile</span>
+              <p className="text-gray-600 mt-1 pl-5">
+                Add your personal information and preferences to get a personalized experience.
+              </p>
+            </li>
+            <li className="pb-4 border-b border-gray-100">
+              <span className="font-medium">Browse available courses</span>
+              <p className="text-gray-600 mt-1 pl-5">
+                Explore our catalog and find courses that match your interests and skill level.
+              </p>
+            </li>
+            <li>
+              <span className="font-medium">Enroll in your first course</span>
+              <p className="text-gray-600 mt-1 pl-5">
+                Start your learning journey by enrolling in a course that interests you.
+              </p>
+            </li>
+          </ol>
+        </Card>
       </div>
     </div>
   );
 };
-
-interface RoleCardProps {
-  title: string;
-  description: string;
-  features: string[];
-}
-
-const RoleCard = ({ title, description, features }: RoleCardProps) => (
-  <Card className="p-6">
-    <h4 className="text-lg font-medium mb-2">{title}</h4>
-    <p className="text-sm text-gray-500 mb-4">{description}</p>
-    <ul className="space-y-2">
-      {features.map((feature, index) => (
-        <li key={index} className="text-sm flex items-center">
-          <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2 flex-shrink-0"></span>
-          {feature}
-        </li>
-      ))}
-    </ul>
-  </Card>
-);
 
 export default DefaultDashboard;

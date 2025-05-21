@@ -1,10 +1,12 @@
-
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Code, BookOpen, Gamepad2, Database, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
 const courseCategories = [
   {
@@ -21,7 +23,8 @@ const courseCategories = [
   }
 ];
 
-const courses = [
+// Fallback courses data if DB fetch fails
+const fallbackCourses = [
   {
     title: "Scratch Programming Adventures",
     category: "kids",
@@ -84,6 +87,23 @@ const courses = [
   }
 ];
 
+// Helper function to map icon names to components
+const getIconComponent = (title: string) => {
+  const lowerTitle = title.toLowerCase();
+  
+  if (lowerTitle.includes("web") || lowerTitle.includes("html") || lowerTitle.includes("css")) {
+    return <BookOpen />;
+  } else if (lowerTitle.includes("game") || lowerTitle.includes("minecraft")) {
+    return <Gamepad2 />;
+  } else if (lowerTitle.includes("app") || lowerTitle.includes("mobile")) {
+    return <Smartphone />;
+  } else if (lowerTitle.includes("data") || lowerTitle.includes("sql")) {
+    return <Database />;
+  } else {
+    return <Code />;
+  }
+};
+
 const container = {
   hidden: { opacity: 0 },
   show: {
@@ -100,6 +120,37 @@ const item = {
 };
 
 const CoursesPage = () => {
+  // Fetch courses from Supabase
+  const { data: dbCourses, isLoading, isError } = useQuery({
+    queryKey: ['courses'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('courses')
+        .select('*')
+        .eq('is_published', true)
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      return data || [];
+    }
+  });
+
+  // Transform database courses to match our component format
+  const transformedCourses = dbCourses?.map(course => ({
+    title: course.title,
+    category: course.age_range && parseInt(course.age_range.split('-')[0]) < 11 ? "kids" : "teens",
+    level: course.difficulty_level || "Beginner",
+    ageRange: course.age_range || "All ages",
+    duration: "Self-paced",
+    description: course.description || "No description available",
+    image: course.thumbnail_url || "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    price: course.is_free ? "Free" : course.price ? `$${course.price}` : "Paid",
+    icon: getIconComponent(course.title)
+  }));
+
+  // Use transformed courses if available, otherwise fallback courses
+  const displayCourses = transformedCourses?.length ? transformedCourses : fallbackCourses;
+
   return (
     <Layout>
       <div className="bg-gradient-to-b from-white to-academy-light">
@@ -142,6 +193,22 @@ const CoursesPage = () => {
             ))}
           </div>
 
+          {/* Loading state */}
+          {isLoading && (
+            <div className="flex justify-center items-center py-12">
+              <p className="text-gray-500">Loading courses...</p>
+            </div>
+          )}
+
+          {/* Error state */}
+          {isError && !isLoading && (
+            <div className="text-center py-12">
+              <p className="text-red-500 mb-4">
+                Unable to load courses at this time. Showing sample courses instead.
+              </p>
+            </div>
+          )}
+
           {/* Courses */}
           <motion.div
             variants={container}
@@ -149,7 +216,7 @@ const CoursesPage = () => {
             animate="show"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {courses.map((course, index) => (
+            {displayCourses.map((course, index) => (
               <motion.div 
                 key={index} 
                 variants={item}
@@ -171,6 +238,16 @@ const CoursesPage = () => {
                         {course.category === "kids" ? "Kids" : "Teens"}
                       </Badge>
                     </div>
+                    {course.price && (
+                      <div className="absolute bottom-3 right-3">
+                        <Badge variant="outline" className={`
+                          ${course.price === "Free" ? "bg-green-100 text-green-800 border-green-200" : 
+                          "bg-blue-100 text-blue-800 border-blue-200"}
+                        `}>
+                          {course.price}
+                        </Badge>
+                      </div>
+                    )}
                   </div>
                   <CardHeader>
                     <div className="flex justify-between items-center mb-2">

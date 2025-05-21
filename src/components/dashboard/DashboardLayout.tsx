@@ -10,7 +10,7 @@ import {
   SidebarProvider 
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { LogOut, Home, BookOpen, Users, Settings, LayoutDashboard } from "lucide-react";
+import { LogOut, Home, BookOpen, Users, Settings, LayoutDashboard, Upload } from "lucide-react";
 
 type DashboardLayoutProps = {
   children: ReactNode;
@@ -31,6 +31,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         ...commonItems,
         { name: "Users", icon: <Users className="h-5 w-5" />, href: "/dashboard/users" },
         { name: "Courses", icon: <BookOpen className="h-5 w-5" />, href: "/dashboard/courses" },
+        { name: "Upload Course", icon: <Upload className="h-5 w-5" />, href: "/dashboard/courses/upload" },
       ];
     } else if (userRoles.includes('instructor')) {
       return [
@@ -56,69 +57,67 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   };
 
   return (
-    <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-gray-50">
-        <Sidebar className="border-r border-gray-200">
-          <SidebarHeader className="h-14 flex items-center px-4">
-            <div className="flex items-center gap-2">
-              <div className="bg-academy-primary text-white p-1 rounded">
-                <span className="font-bold text-sm">CodeFusion</span>
-              </div>
-              <span className="font-bold text-sm">Dashboard</span>
+    <div className="min-h-screen flex w-full bg-gray-50">
+      <Sidebar className="border-r border-gray-200">
+        <SidebarHeader className="h-14 flex items-center px-4">
+          <div className="flex items-center gap-2">
+            <div className="bg-academy-primary text-white p-1 rounded">
+              <span className="font-bold text-sm">CodeFusion</span>
             </div>
-          </SidebarHeader>
-          
-          <SidebarContent>
-            <div className="space-y-1 py-2">
-              {getMenuItems().map((item) => (
-                <a 
-                  key={item.name}
-                  href={item.href}
-                  className="flex items-center py-2 px-4 text-sm font-medium rounded-md hover:bg-gray-100 transition-colors"
-                >
-                  {item.icon}
-                  <span className="ml-3">{item.name}</span>
-                </a>
-              ))}
-            </div>
-          </SidebarContent>
-          
-          <SidebarFooter className="p-4">
-            <div className="space-y-4">
+            <span className="font-bold text-sm">Dashboard</span>
+          </div>
+        </SidebarHeader>
+        
+        <SidebarContent>
+          <div className="space-y-1 py-2">
+            {getMenuItems().map((item) => (
               <a 
-                href="/"
+                key={item.name}
+                href={item.href}
                 className="flex items-center py-2 px-4 text-sm font-medium rounded-md hover:bg-gray-100 transition-colors"
               >
-                <Home className="h-5 w-5" />
-                <span className="ml-3">Back to Home</span>
+                {item.icon}
+                <span className="ml-3">{item.name}</span>
               </a>
-              <Button 
-                variant="outline" 
-                className="w-full justify-start" 
-                onClick={signOut}
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                Sign Out
-              </Button>
-            </div>
-          </SidebarFooter>
-        </Sidebar>
+            ))}
+          </div>
+        </SidebarContent>
         
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <header className="bg-white shadow-sm border-b border-gray-200">
-            <div className="h-14 flex items-center px-4 justify-between">
-              <SidebarTrigger />
-              <div className="flex items-center space-x-4">
-              </div>
+        <SidebarFooter className="p-4">
+          <div className="space-y-4">
+            <a 
+              href="/"
+              className="flex items-center py-2 px-4 text-sm font-medium rounded-md hover:bg-gray-100 transition-colors"
+            >
+              <Home className="h-5 w-5" />
+              <span className="ml-3">Back to Home</span>
+            </a>
+            <Button 
+              variant="outline" 
+              className="w-full justify-start" 
+              onClick={signOut}
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Sign Out
+            </Button>
+          </div>
+        </SidebarFooter>
+      </Sidebar>
+      
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <header className="bg-white shadow-sm border-b border-gray-200">
+          <div className="h-14 flex items-center px-4 justify-between">
+            <SidebarTrigger />
+            <div className="flex items-center space-x-4">
             </div>
-          </header>
-          
-          <main className="flex-1 overflow-y-auto p-6">
-            {children}
-          </main>
-        </div>
+          </div>
+        </header>
+        
+        <main className="flex-1 overflow-y-auto p-6">
+          {children}
+        </main>
       </div>
-    </SidebarProvider>
+    </div>
   );
 };
 

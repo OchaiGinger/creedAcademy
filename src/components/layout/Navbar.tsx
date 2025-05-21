@@ -1,109 +1,126 @@
-
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, LogIn } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { 
+  Sheet, 
+  SheetContent, 
+  SheetTrigger 
+} from "@/components/ui/sheet";
+import { Menu } from "lucide-react";
 
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, signOut } = useAuth();
-  const navigate = useNavigate();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const { user } = useAuth();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
 
-  const handleAuthAction = () => {
-    if (user) {
-      navigate('/dashboard');
-    } else {
-      navigate('/auth/login');
-    }
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Courses", href: "/courses" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
+  ];
+
+  const isActive = (path: string) => {
+    return location.pathname === path;
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm shadow-sm">
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "bg-white shadow-md py-2" : "bg-transparent py-4"
+      }`}
+    >
       <div className="container mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="bg-academy-primary text-white p-2 rounded-lg">
-              <span className="font-bold text-xl">CodeFusion</span>
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2">
+            <div className="bg-academy-primary text-white p-1.5 rounded">
+              <span className="font-bold text-lg">CF</span>
             </div>
-            <span className="font-heading font-bold text-academy-dark text-xl hidden sm:inline-block">Academy</span>
+            <span className="font-bold text-xl">CodeFusion</span>
           </Link>
 
-          <nav className="hidden md:flex space-x-8 items-center">
-            <Link to="/" className="font-medium hover:text-academy-primary transition-colors">Home</Link>
-            <Link to="/courses" className="font-medium hover:text-academy-primary transition-colors">Courses</Link>
-            <Link to="/about" className="font-medium hover:text-academy-primary transition-colors">About</Link>
-            <Link to="/contact" className="font-medium hover:text-academy-primary transition-colors">Contact</Link>
-          </nav>
-
-          <div className="hidden md:flex items-center space-x-4">
-            <Button 
-              onClick={handleAuthAction} 
-              variant={user ? "outline" : "default"}
-              className={`flex items-center gap-2 ${user ? "border-academy-primary text-academy-primary" : ""}`}
-            >
-              <LogIn className="h-4 w-4" />
-              {user ? 'My Dashboard' : 'Login / Register'}
-            </Button>
-            {user && (
-              <Button 
-                variant="ghost" 
-                onClick={signOut}
-                className="text-gray-600 hover:text-red-600"
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-1">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                to={link.href}
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                  isActive(link.href)
+                    ? "text-academy-primary"
+                    : "text-gray-700 hover:text-academy-primary hover:bg-gray-100"
+                }`}
               >
-                Sign Out
-              </Button>
-            )}
-            {!user && (
-              <Button className="btn-primary">Enroll Now</Button>
-            )}
-          </div>
-
-          <button className="md:hidden" onClick={toggleMenu}>
-            {isMenuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white border-t">
-          <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-            <Link to="/" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>Home</Link>
-            <Link to="/courses" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>Courses</Link>
-            <Link to="/about" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>About</Link>
-            <Link to="/contact" className="font-medium py-2 hover:text-academy-primary transition-colors" onClick={toggleMenu}>Contact</Link>
-            <Button
-              onClick={() => {
-                handleAuthAction();
-                toggleMenu();
-              }}
-              className="flex items-center gap-2 w-full justify-center"
-            >
-              <LogIn className="h-4 w-4" />
-              {user ? 'My Dashboard' : 'Login / Register'}
-            </Button>
+                {link.name}
+              </Link>
+            ))}
             {user ? (
-              <Button 
-                variant="outline" 
-                onClick={() => {
-                  signOut();
-                  toggleMenu();
-                }}
-                className="text-red-600 border-red-600 hover:bg-red-50 w-full"
-              >
-                Sign Out
+              <Button className="ml-4" asChild>
+                <Link to="/dashboard">Dashboard</Link>
               </Button>
             ) : (
-              <Button className="btn-primary mt-2 w-full">Enroll Now</Button>
+              <Button variant="outline" className="ml-4" asChild>
+                <Link to="/auth/login">Login</Link>
+              </Button>
             )}
+          </nav>
+
+          {/* Mobile Navigation */}
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <nav className="flex flex-col space-y-4 mt-8">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        isActive(link.href)
+                          ? "text-academy-primary"
+                          : "text-gray-700 hover:text-academy-primary hover:bg-gray-100"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                  {user ? (
+                    <Button className="mt-4" asChild>
+                      <Link to="/dashboard">Dashboard</Link>
+                    </Button>
+                  ) : (
+                    <Button variant="outline" className="mt-4" asChild>
+                      <Link to="/auth/login">Login</Link>
+                    </Button>
+                  )}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 };

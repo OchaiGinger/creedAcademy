@@ -17,6 +17,8 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import VerifyEmail from "./pages/auth/VerifyEmail";
 import Dashboard from "./pages/dashboard/Dashboard";
+import CourseUpload from "./pages/dashboard/CourseUpload";
+import UserProfile from "./pages/dashboard/UserProfile";
 
 const queryClient = new QueryClient();
 
@@ -42,9 +44,11 @@ const App = () => (
             {/* Protected routes */}
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/dashboard/settings" element={<UserProfile />} />
+              
               {/* Admin routes */}
               <Route element={<ProtectedRoute requiredRoles={['admin']} />}>
-                {/* Add admin routes here */}
+                <Route path="/dashboard/courses/upload" element={<CourseUpload />} />
               </Route>
               
               {/* Instructor routes */}
