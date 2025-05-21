@@ -10,7 +10,7 @@ import {
   SidebarProvider 
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { LogOut, Home, BookOpen, Users, Settings, LayoutDashboard, Upload } from "lucide-react";
+import { LogOut, Home, BookOpen, Users, Settings, LayoutDashboard, Upload, Award } from "lucide-react";
 
 type DashboardLayoutProps = {
   children: ReactNode;
@@ -32,6 +32,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         { name: "Users", icon: <Users className="h-5 w-5" />, href: "/dashboard/users" },
         { name: "Courses", icon: <BookOpen className="h-5 w-5" />, href: "/dashboard/courses" },
         { name: "Upload Course", icon: <Upload className="h-5 w-5" />, href: "/dashboard/courses/upload" },
+        { name: "Certificates", icon: <Award className="h-5 w-5" />, href: "/dashboard/certificates" },
       ];
     } else if (userRoles.includes('instructor')) {
       return [
@@ -50,6 +51,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         ...commonItems,
         { name: "My Courses", icon: <BookOpen className="h-5 w-5" />, href: "/dashboard/courses" },
         { name: "Progress", icon: <BookOpen className="h-5 w-5" />, href: "/dashboard/progress" },
+        { name: "Certificates", icon: <Award className="h-5 w-5" />, href: "/dashboard/certificates" },
       ];
     }
 

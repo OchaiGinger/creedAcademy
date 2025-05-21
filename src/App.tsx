@@ -19,6 +19,7 @@ import VerifyEmail from "./pages/auth/VerifyEmail";
 import Dashboard from "./pages/dashboard/Dashboard";
 import CourseUpload from "./pages/dashboard/CourseUpload";
 import UserProfile from "./pages/dashboard/UserProfile";
+import Certificates from "./pages/dashboard/Certificates";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,7 @@ const App = () => (
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/settings" element={<UserProfile />} />
+              <Route path="/dashboard/certificates" element={<Certificates />} />
               
               {/* Admin routes */}
               <Route element={<ProtectedRoute requiredRoles={['admin']} />}>
