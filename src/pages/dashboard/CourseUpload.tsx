@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -88,12 +89,23 @@ const CourseUpload = () => {
     setIsSubmitting(true);
 
     try {
+      // The error is here - we need to ensure we're passing the data correctly
+      // Making sure title is explicitly included and format is correct
+      const courseData = {
+        title: data.title, // Explicitly include title to satisfy the type requirement
+        description: data.description,
+        age_range: data.age_range,
+        difficulty_level: data.difficulty_level,
+        thumbnail_url: data.thumbnail_url,
+        price: data.price,
+        is_free: data.is_free,
+        is_published: data.is_published,
+        created_by: user.id,
+      };
+      
       const { data: course, error } = await supabase
         .from("courses")
-        .insert({
-          ...data,
-          created_by: user.id,
-        })
+        .insert(courseData)
         .select()
         .single();
 
