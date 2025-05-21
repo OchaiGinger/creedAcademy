@@ -1,4 +1,3 @@
-
 import { Card } from "@/components/ui/card";
 import { BookOpen, Clock, Award, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -77,7 +76,6 @@ const StudentDashboard = () => {
                   />
                   <RadialBar
                     background
-                    clockwise
                     dataKey="value"
                     cornerRadius={10}
                     fill="#8884d8"
