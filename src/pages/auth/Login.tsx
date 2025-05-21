@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
@@ -20,20 +19,13 @@ const Login = () => {
     setIsLoading(true);
     
     try {
-      const result = await signIn(email, password);
-      if (result.error) {
-        toast({
-          title: "Error signing in",
-          description: result.error.message,
-          variant: "destructive",
-        });
-      } else {
-        toast({
-          title: "Sign in successful",
-          description: "Welcome back to CodeFusion",
-        });
-        navigate('/dashboard');
-      }
+      await signIn(email, password);
+      // If no error was thrown, assume sign in was successful
+      toast({
+        title: "Sign in successful",
+        description: "Welcome back to CodeFusion",
+      });
+      navigate('/dashboard');
     } catch (error) {
       console.error("Login error:", error);
       toast({
