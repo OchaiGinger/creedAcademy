@@ -16,7 +16,8 @@ serve(async (req) => {
   try {
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_ANON_KEY') ?? ''
+      // Use service role key to bypass RLS
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     )
     
     const authHeader = req.headers.get('Authorization')
@@ -61,7 +62,7 @@ serve(async (req) => {
       }
     }
     
-    // Insert the role
+    // Insert the role using the service role client to bypass RLS
     const { data: insertData, error: insertError } = await supabaseClient
       .from('user_roles')
       .insert({ user_id: userId, role })
@@ -96,6 +97,7 @@ serve(async (req) => {
       }
     )
   } catch (error) {
+    console.error('Error in assign-role function:', error.message);
     return new Response(
       JSON.stringify({ error: error.message }),
       {
