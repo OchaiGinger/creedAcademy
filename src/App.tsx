@@ -20,6 +20,7 @@ import Dashboard from "./pages/dashboard/Dashboard";
 import CourseUpload from "./pages/dashboard/CourseUpload";
 import UserProfile from "./pages/dashboard/UserProfile";
 import Certificates from "./pages/dashboard/Certificates";
+import RoleAssignment from "./pages/dashboard/RoleAssignment";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +48,7 @@ const App = () => (
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/settings" element={<UserProfile />} />
               <Route path="/dashboard/certificates" element={<Certificates />} />
+              <Route path="/dashboard/role-assignment" element={<RoleAssignment />} />
               
               {/* Admin routes */}
               <Route element={<ProtectedRoute requiredRoles={['admin']} />}>
