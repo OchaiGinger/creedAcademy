@@ -61,13 +61,13 @@ const ContactPage = () => {
     {
       icon: <Phone className="h-6 w-6 text-academy-primary" />,
       title: "Call Us",
-      value: "+234 123 456 7890",
+      value: "+2349028139361",
       description: "Monday-Friday, 9am-5pm"
     },
     {
       icon: <Mail className="h-6 w-6 text-academy-secondary" />,
       title: "Email Us",
-      value: "info@codefusion.com",
+      value: "johnomaji9@gmail.com",
       description: "We'll respond within 24 hours"
     },
     {

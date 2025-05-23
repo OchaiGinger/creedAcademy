@@ -10,7 +10,7 @@ const Footer = () => {
           <div>
             <div className="mb-4">
               <div className="bg-white text-academy-primary p-2 inline-block rounded-lg">
-                <span className="font-bold text-xl">CodeFusion</span>
+                <span className="font-bold text-xl">Creed</span>
               </div>
               <span className="font-heading font-bold text-white text-xl ml-2">Academy</span>
             </div>
@@ -59,15 +59,15 @@ const Footer = () => {
             <address className="not-italic">
               <p className="text-gray-300 mb-2">123 Education Street</p>
               <p className="text-gray-300 mb-2">Lagos, Nigeria</p>
-              <p className="text-gray-300 mb-2">Email: info@codefusion.com</p>
-              <p className="text-gray-300">Phone: +234 123 456 7890</p>
+              <p className="text-gray-300 mb-2">Email: johnomaji9@gmail.com</p>
+              <p className="text-gray-300">Phone: +2349028139361</p>
             </address>
           </div>
         </div>
 
         <div className="border-t border-gray-700 pt-8">
           <p className="text-center text-gray-400">
-            &copy; {new Date().getFullYear()} CodeFusion Academy. All rights reserved.
+            &copy; {new Date().getFullYear()} Creed Academy. All rights reserved.
           </p>
         </div>
       </div>

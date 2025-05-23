@@ -70,7 +70,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <SidebarHeader className="h-14 flex items-center px-4">
             <div className="flex items-center gap-2">
               <div className="bg-academy-primary text-white p-1 rounded">
-                <span className="font-bold text-sm">CodeFusion</span>
+                <span className="font-bold text-sm">Creed</span>
               </div>
               <span className="font-bold text-sm">Dashboard</span>
             </div>

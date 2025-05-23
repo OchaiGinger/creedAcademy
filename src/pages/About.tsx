@@ -23,10 +23,10 @@ const item = {
 const AboutPage = () => {
   const teamMembers = [
     {
-      name: "Sarah Johnson",
+      name: "John Omaji",
       role: "Founder & Lead Instructor",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-      description: "With over 10 years in tech education, Sarah is passionate about making coding accessible to kids."
+      image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+      description: "With over 10 years in tech education, John is passionate about making coding accessible to kids."
     },
     {
       name: "Michael Chen",
@@ -68,14 +68,14 @@ const AboutPage = () => {
           >
             <div>
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                About <span className="gradient-text">CodeFusion</span> Academy
+                About <span className="gradient-text">Creed</span> Academy
               </h1>
               <p className="text-lg text-gray-600 mb-6">
                 We're on a mission to empower the next generation of innovators through fun, 
                 engaging, and comprehensive coding education designed specifically for young minds.
               </p>
               <p className="text-lg text-gray-600 mb-6">
-                Founded in 2018, CodeFusion Academy has helped thousands of children aged 7-14 
+                Founded in 2018, Creed Academy has helped thousands of children aged 7-14 
                 discover the joy of coding and technology while building critical thinking skills.
               </p>
               <Button className="btn-primary">Our Vision</Button>
@@ -166,9 +166,9 @@ const AboutPage = () => {
             >
               <h3 className="text-2xl font-bold mb-4">From Idea to Impact</h3>
               <p className="text-gray-600 mb-4">
-                CodeFusion Academy began with a simple observation: traditional education wasn't 
+                Creed Academy began with a simple observation: traditional education wasn't 
                 preparing kids for a future where technology skills would be essential. Our founder, 
-                Sarah Johnson, started with weekend workshops teaching just 12 students.
+                John Omaji, started with weekend workshops teaching just 12 students.
               </p>
               <p className="text-gray-600 mb-4">
                 What began as small classes in a community center has grown into a comprehensive 

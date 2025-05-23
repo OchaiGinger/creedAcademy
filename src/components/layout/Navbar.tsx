@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -51,9 +52,9 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <div className="bg-academy-primary text-white p-1.5 rounded">
-              <span className="font-bold text-lg">CF</span>
+              <span className="font-bold text-lg">CA</span>
             </div>
-            <span className="font-bold text-xl">CodeFusion</span>
+            <span className="font-bold text-xl">Creed Academy</span>
           </Link>
 
           {/* Desktop Navigation */}
