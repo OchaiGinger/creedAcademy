@@ -92,8 +92,44 @@ const CourseDetail = () => {
     enabled: !!courseId
   });
 
-  // Use fallback data if DB course not found
-  const course = dbCourse || fallbackCourseData[courseId as keyof typeof fallbackCourseData];
+  // Transform database course to match expected format
+  const transformDbCourse = (dbCourse: any) => {
+    if (!dbCourse) return null;
+    
+    return {
+      id: dbCourse.id,
+      title: dbCourse.title,
+      category: dbCourse.age_range && parseInt(dbCourse.age_range.split('-')[0]) < 11 ? "kids" : "teens",
+      level: dbCourse.difficulty_level || "Beginner",
+      ageRange: dbCourse.age_range || "All ages",
+      duration: "Self-paced",
+      description: dbCourse.description || "No description available",
+      longDescription: dbCourse.description || "No description available",
+      image: dbCourse.thumbnail_url || "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      price: dbCourse.is_free ? "Free" : dbCourse.price ? `$${dbCourse.price}` : "Paid",
+      instructor: "Creed Academy Instructor",
+      students: 150,
+      rating: 4.7,
+      features: [
+        "Interactive learning environment",
+        "Hands-on projects",
+        "Certificate of completion",
+        "Progress tracking",
+        "Expert instruction"
+      ],
+      curriculum: [
+        "Introduction and fundamentals",
+        "Core concepts and practice",
+        "Advanced techniques",
+        "Final project showcase"
+      ]
+    };
+  };
+
+  // Use transformed database course or fallback data
+  const course = dbCourse 
+    ? transformDbCourse(dbCourse) 
+    : fallbackCourseData[courseId as keyof typeof fallbackCourseData];
 
   if (isLoading) {
     return (
@@ -178,7 +214,7 @@ const CourseDetail = () => {
                 </div>
 
                 <p className="text-lg text-gray-600 mb-8">
-                  {course.longDescription || course.description}
+                  {course.longDescription}
                 </p>
 
                 {/* Course Features */}
@@ -188,7 +224,7 @@ const CourseDetail = () => {
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2">
-                      {course.features?.map((feature: string, index: number) => (
+                      {course.features.map((feature: string, index: number) => (
                         <li key={index} className="flex items-center gap-2">
                           <Award size={16} className="text-academy-primary" />
                           {feature}
@@ -199,22 +235,20 @@ const CourseDetail = () => {
                 </Card>
 
                 {/* Curriculum */}
-                {course.curriculum && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Course Curriculum</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-3">
-                        {course.curriculum.map((item: string, index: number) => (
-                          <li key={index} className="border-l-4 border-academy-primary pl-4">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                )}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Course Curriculum</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {course.curriculum.map((item: string, index: number) => (
+                        <li key={index} className="border-l-4 border-academy-primary pl-4">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
               </motion.div>
             </div>
 
@@ -226,9 +260,7 @@ const CourseDetail = () => {
                     <div className="text-3xl font-bold text-academy-primary mb-2">
                       {course.price}
                     </div>
-                    {course.instructor && (
-                      <p className="text-gray-600">Instructor: {course.instructor}</p>
-                    )}
+                    <p className="text-gray-600">Instructor: {course.instructor}</p>
                   </div>
 
                   <Button 
