@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -126,6 +127,8 @@ const item = {
 };
 
 const CoursesPage = () => {
+  const navigate = useNavigate();
+
   // Fetch courses from Supabase
   const { data: dbCourses, isLoading, isError } = useQuery({
     queryKey: ['courses'],
@@ -156,6 +159,19 @@ const CoursesPage = () => {
 
   // Use transformed courses if available, otherwise fallback courses
   const displayCourses = transformedCourses?.length ? transformedCourses : fallbackCourses;
+
+  const handleLearnMore = (course: any, index: number) => {
+    // Generate a course ID based on the title or use index as fallback
+    const courseId = course.title.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || `course-${index}`;
+    
+    navigate(`/courses/${courseId}`);
+  };
+
+  const handleEnrollNow = () => {
+    navigate('/#enrollment');
+  };
 
   return (
     <Layout>
@@ -272,7 +288,10 @@ const CoursesPage = () => {
                     <p className="text-gray-600">{course.description}</p>
                   </CardContent>
                   <CardFooter>
-                    <Button className="w-full bg-academy-primary hover:bg-academy-primary/90 text-white">
+                    <Button 
+                      className="w-full bg-academy-primary hover:bg-academy-primary/90 text-white"
+                      onClick={() => handleLearnMore(course, index)}
+                    >
                       Learn More
                     </Button>
                   </CardFooter>
@@ -290,7 +309,9 @@ const CoursesPage = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
               Ready to start your coding adventure?
             </h2>
-            <Button className="btn-primary text-lg">Enroll Now</Button>
+            <Button className="btn-primary text-lg" onClick={handleEnrollNow}>
+              Enroll Now
+            </Button>
           </motion.div>
         </div>
       </div>

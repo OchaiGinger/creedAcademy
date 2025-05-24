@@ -3,9 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
 
 const courses = [
   {
+    id: "scratch-programming",
     title: "Kids Coding Fundamentals",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     level: "Beginner",
@@ -14,6 +16,7 @@ const courses = [
     description: "A fun introduction to coding concepts for children ages 8-12 using visual programming tools."
   },
   {
+    id: "web-development",
     title: "Web Development Bootcamp",
     image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     level: "Intermediate",
@@ -22,6 +25,7 @@ const courses = [
     description: "Master HTML, CSS, JavaScript, and modern frameworks to build responsive websites and web applications."
   },
   {
+    id: "mobile-app-development",
     title: "Mobile App Development",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     level: "Advanced",
@@ -32,6 +36,20 @@ const courses = [
 ];
 
 const Courses = () => {
+  const navigate = useNavigate();
+
+  const handleLearnMore = (courseId: string) => {
+    navigate(`/courses/${courseId}`);
+  };
+
+  const handleExplorePrograms = () => {
+    navigate('/courses');
+  };
+
+  const handleViewAllCourses = () => {
+    navigate('/courses');
+  };
+
   return (
     <section className="bg-academy-light py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
@@ -42,7 +60,11 @@ const Courses = () => {
               Discover our most popular programs designed to equip students with in-demand tech skills.
             </p>
           </div>
-          <Button variant="link" className="flex items-center gap-1 text-academy-primary hover:text-academy-primary/80 mt-4 md:mt-0">
+          <Button 
+            variant="link" 
+            className="flex items-center gap-1 text-academy-primary hover:text-academy-primary/80 mt-4 md:mt-0"
+            onClick={handleViewAllCourses}
+          >
             View All Courses <ArrowRight size={16} />
           </Button>
         </div>
@@ -74,7 +96,11 @@ const Courses = () => {
                 <p className="text-gray-600">{course.description}</p>
               </CardContent>
               <CardFooter>
-                <Button variant="outline" className="w-full border-2 border-academy-primary text-academy-primary hover:bg-academy-primary/5">
+                <Button 
+                  variant="outline" 
+                  className="w-full border-2 border-academy-primary text-academy-primary hover:bg-academy-primary/5"
+                  onClick={() => handleLearnMore(course.id)}
+                >
                   Learn More
                 </Button>
               </CardFooter>
@@ -83,7 +109,9 @@ const Courses = () => {
         </div>
 
         <div className="mt-12 text-center">
-          <Button className="btn-primary text-lg">Explore All Programs</Button>
+          <Button className="btn-primary text-lg" onClick={handleExplorePrograms}>
+            Explore All Programs
+          </Button>
         </div>
       </div>
     </section>
