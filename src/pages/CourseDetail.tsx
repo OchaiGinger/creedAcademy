@@ -66,6 +66,118 @@ const fallbackCourseData = {
       "Week 7-9: JavaScript programming basics",
       "Week 10-12: Final portfolio project"
     ]
+  },
+  "minecraft-modding": {
+    id: "minecraft-modding",
+    title: "Minecraft Modding",
+    category: "kids",
+    level: "Intermediate",
+    ageRange: "8-10",
+    duration: "10 Weeks",
+    description: "Learn Java programming basics by creating custom modifications for Minecraft, bringing your ideas to life in the game.",
+    longDescription: "This exciting course combines the fun of Minecraft with real programming concepts. Students will learn Java programming fundamentals while creating their own Minecraft modifications. Through hands-on projects, they'll understand object-oriented programming, game mechanics, and creative problem-solving.",
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    price: "$49.99",
+    instructor: "Mr. Alex Turner",
+    students: 156,
+    rating: 4.7,
+    features: [
+      "Minecraft development environment setup",
+      "Java programming fundamentals",
+      "Custom mod creation",
+      "Game mechanics understanding",
+      "Creative project showcase"
+    ],
+    curriculum: [
+      "Week 1-2: Java basics and Minecraft setup",
+      "Week 3-4: Understanding Minecraft modding framework",
+      "Week 5-7: Creating custom items and blocks",
+      "Week 8-10: Advanced features and final project"
+    ]
+  },
+  "app-inventor-workshop": {
+    id: "app-inventor-workshop",
+    title: "App Inventor Workshop",
+    category: "teens",
+    level: "Intermediate",
+    ageRange: "12-14",
+    duration: "10 Weeks",
+    description: "Design and build your own mobile applications for Android using MIT App Inventor with block-based programming.",
+    longDescription: "This hands-on workshop introduces students to mobile app development using MIT App Inventor. Students will learn to design user interfaces, implement functionality, and publish their own Android applications using visual programming blocks.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    price: "$49.99",
+    instructor: "Ms. Jennifer Lee",
+    students: 134,
+    rating: 4.6,
+    features: [
+      "MIT App Inventor platform",
+      "Visual programming with blocks",
+      "Mobile app design principles",
+      "Google Play Store publishing",
+      "Real device testing"
+    ],
+    curriculum: [
+      "Week 1-2: App Inventor basics and first app",
+      "Week 3-4: User interface design",
+      "Week 5-7: Adding functionality and features",
+      "Week 8-10: Advanced features and app publishing"
+    ]
+  },
+  "game-design-with-python": {
+    id: "game-design-with-python",
+    title: "Game Design with Python",
+    category: "teens",
+    level: "Advanced",
+    ageRange: "13-14",
+    duration: "14 Weeks",
+    description: "Learn Python programming language fundamentals while designing and coding your own interactive games.",
+    longDescription: "This comprehensive course combines Python programming with game design principles. Students will learn Python fundamentals while creating engaging games, understanding concepts like object-oriented programming, game loops, and user interaction.",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    price: "$69.99",
+    instructor: "Dr. Maria Rodriguez",
+    students: 198,
+    rating: 4.8,
+    features: [
+      "Python programming fundamentals",
+      "Game design principles",
+      "Pygame library usage",
+      "Interactive game development",
+      "Portfolio game projects"
+    ],
+    curriculum: [
+      "Week 1-3: Python basics and syntax",
+      "Week 4-6: Introduction to Pygame",
+      "Week 7-10: Game mechanics and physics",
+      "Week 11-14: Advanced features and final game project"
+    ]
+  },
+  "junior-data-science": {
+    id: "junior-data-science",
+    title: "Junior Data Science",
+    category: "teens",
+    level: "Advanced",
+    ageRange: "13-14",
+    duration: "12 Weeks",
+    description: "Analyze data, create visualizations, and build basic machine learning models using Python and kid-friendly datasets.",
+    longDescription: "This introductory data science course teaches students how to analyze real-world data using Python. Students will learn data manipulation, visualization techniques, and basic machine learning concepts using age-appropriate datasets and projects.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    price: "$79.99",
+    instructor: "Dr. Kevin Park",
+    students: 87,
+    rating: 4.9,
+    features: [
+      "Python for data analysis",
+      "Data visualization with charts",
+      "Basic machine learning concepts",
+      "Real-world datasets",
+      "Data science project portfolio"
+    ],
+    curriculum: [
+      "Week 1-3: Python and data basics",
+      "Week 4-6: Data manipulation and cleaning",
+      "Week 7-9: Data visualization techniques",
+      "Week 10-12: Introduction to machine learning"
+    ]
   }
 };
 

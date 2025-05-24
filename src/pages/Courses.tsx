@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -27,6 +28,7 @@ const courseCategories = [
 // Fallback courses data if DB fetch fails
 const fallbackCourses = [
   {
+    id: "scratch-programming",
     title: "Scratch Programming Adventures",
     category: "kids",
     level: "Beginner",
@@ -38,6 +40,7 @@ const fallbackCourses = [
     price: "Free"
   },
   {
+    id: "minecraft-modding",
     title: "Minecraft Modding",
     category: "kids",
     level: "Intermediate",
@@ -49,6 +52,7 @@ const fallbackCourses = [
     price: "$49.99"
   },
   {
+    id: "web-development",
     title: "Web Development Fundamentals",
     category: "teens",
     level: "Beginner",
@@ -60,6 +64,7 @@ const fallbackCourses = [
     price: "$59.99"
   },
   {
+    id: "app-inventor-workshop",
     title: "App Inventor Workshop",
     category: "teens",
     level: "Intermediate",
@@ -71,6 +76,7 @@ const fallbackCourses = [
     price: "$49.99"
   },
   {
+    id: "game-design-with-python",
     title: "Game Design with Python",
     category: "teens",
     level: "Advanced",
@@ -82,6 +88,7 @@ const fallbackCourses = [
     price: "$69.99"
   },
   {
+    id: "junior-data-science",
     title: "Junior Data Science",
     category: "teens",
     level: "Advanced",
@@ -109,6 +116,13 @@ const getIconComponent = (title: string) => {
   } else {
     return <Code />;
   }
+};
+
+// Helper function to generate consistent course IDs
+const generateCourseId = (title: string) => {
+  return title.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
 };
 
 const container = {
@@ -146,6 +160,7 @@ const CoursesPage = () => {
 
   // Transform database courses to match our component format
   const transformedCourses = dbCourses?.map(course => ({
+    id: course.id, // Use the actual database ID
     title: course.title,
     category: course.age_range && parseInt(course.age_range.split('-')[0]) < 11 ? "kids" : "teens",
     level: course.difficulty_level || "Beginner",
@@ -160,12 +175,9 @@ const CoursesPage = () => {
   // Use transformed courses if available, otherwise fallback courses
   const displayCourses = transformedCourses?.length ? transformedCourses : fallbackCourses;
 
-  const handleLearnMore = (course: any, index: number) => {
-    // Generate a course ID based on the title or use index as fallback
-    const courseId = course.title.toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '') || `course-${index}`;
-    
+  const handleLearnMore = (course: any) => {
+    // For database courses, use the actual ID. For fallback courses, use the predefined ID
+    const courseId = course.id || generateCourseId(course.title);
     navigate(`/courses/${courseId}`);
   };
 
@@ -240,7 +252,7 @@ const CoursesPage = () => {
           >
             {displayCourses.map((course, index) => (
               <motion.div 
-                key={index} 
+                key={course.id || index} 
                 variants={item}
                 className="card-hover"
                 whileHover={{ y: -10, transition: { duration: 0.2 } }}
@@ -290,7 +302,7 @@ const CoursesPage = () => {
                   <CardFooter>
                     <Button 
                       className="w-full bg-academy-primary hover:bg-academy-primary/90 text-white"
-                      onClick={() => handleLearnMore(course, index)}
+                      onClick={() => handleLearnMore(course)}
                     >
                       Learn More
                     </Button>
