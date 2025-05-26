@@ -73,7 +73,7 @@ const ContactPage = () => {
     {
       icon: <MapPin className="h-6 w-6 text-academy-tertiary" />,
       title: "Visit Us",
-      value: "123 Education Street, Lagos",
+      value: "Kurudu Army State, Abuja",
       description: "Book a tour of our campus"
     }
   ];
@@ -247,14 +247,14 @@ const ContactPage = () => {
             >
               <div className="relative h-[300px] md:h-[400px] overflow-hidden rounded-xl shadow-lg">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.46311106348!2d3.1191205624999993!3d6.548055099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1653044949549!5m2!1sen!2sus" 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.8756799999994!2d7.4573!3d9.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0baf7da48d0b%3A0x4a9f1c28a1c3d2e3!2sKurudu%2C%20Abuja%2C%20Federal%20Capital%20Territory%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1653044949549!5m2!1sen!2sus" 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0 }} 
                   allowFullScreen={true} 
                   loading="lazy" 
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="CodeFusion Academy Location"
+                  title="Creed Academy Location"
                   className="absolute inset-0"
                 />
               </div>
