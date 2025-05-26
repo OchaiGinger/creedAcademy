@@ -23,6 +23,16 @@ import UserProfile from "./pages/dashboard/UserProfile";
 import Certificates from "./pages/dashboard/Certificates";
 import RoleAssignment from "./pages/dashboard/RoleAssignment";
 
+// New pages
+import EarnProgram from "./pages/EarnProgram";
+import Resources from "./pages/Resources";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import AffiliatePolicy from "./pages/AffiliatePolicy";
+import FAQs from "./pages/FAQs";
+import Blog from "./pages/Blog";
+import Scholarships from "./pages/Scholarships";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -39,6 +49,16 @@ const App = () => (
             <Route path="/courses/:courseId" element={<CourseDetail />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            
+            {/* New public pages */}
+            <Route path="/earn-program" element={<EarnProgram />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/affiliate-policy" element={<AffiliatePolicy />} />
+            <Route path="/faqs" element={<FAQs />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/scholarships" element={<Scholarships />} />
             
             {/* Auth routes */}
             <Route path="/auth/login" element={<Login />} />
