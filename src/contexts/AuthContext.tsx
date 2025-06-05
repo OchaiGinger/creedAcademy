@@ -1,7 +1,15 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { User, Session } from '@supabase/supabase-js';
-import { supabase, cleanupAuthState } from '@/integrations/supabase/client';
+import { 
+  User, 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  onAuthStateChanged,
+  updateProfile
+} from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { api } from '@/lib/api';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -10,6 +18,8 @@ type Profile = {
   first_name: string | null;
   last_name: string | null;
   avatar_url: string | null;
+  bio?: string | null;
+  date_of_birth?: string | null;
 };
 
 type UserRole = 'admin' | 'instructor' | 'parent' | 'student';
@@ -17,7 +27,6 @@ type UserRole = 'admin' | 'instructor' | 'parent' | 'student';
 interface AuthContextType {
   user: User | null;
   profile: Profile | null;
-  session: Session | null;
   userRoles: UserRole[];
   isLoading: boolean;
   signUp: (email: string, password: string, metadata: { first_name: string; last_name: string }) => Promise<void>;
@@ -37,119 +46,80 @@ interface AuthProviderProps {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [session, setSession] = useState<Session | null>(null);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Fetch user profile data
+  // Fetch user profile from your MongoDB backend
   const fetchProfile = async (userId: string) => {
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
-      
-      if (error) throw error;
-      
-      if (data) {
-        setProfile(data as Profile);
-      }
+      const response = await api.get(`/profile/${userId}`);
+      setProfile(response.data);
     } catch (error) {
       console.error('Error fetching profile:', error);
     }
   };
-  
-  // Fetch user roles
+
+  // Fetch user roles from your MongoDB backend
   const fetchUserRoles = async (userId: string) => {
     try {
-      const { data, error } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', userId);
-      
-      if (error) throw error;
-      
-      if (data) {
-        setUserRoles(data.map(item => item.role));
-      }
+      const response = await api.get(`/user-roles/${userId}`);
+      setUserRoles(response.data.roles || []);
     } catch (error) {
       console.error('Error fetching user roles:', error);
     }
   };
 
-  // Initialize auth state
+  // Initialize auth state listener
   useEffect(() => {
-    // Set up auth state listener FIRST
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, newSession) => {
-        setSession(newSession);
-        setUser(newSession?.user ?? null);
-        
-        if (event === 'SIGNED_IN' && newSession?.user) {
-          // Defer data fetching to prevent deadlocks
-          setTimeout(() => {
-            fetchProfile(newSession.user.id);
-            fetchUserRoles(newSession.user.id);
-          }, 0);
-        }
-        
-        if (event === 'SIGNED_OUT') {
-          setProfile(null);
-          setUserRoles([]);
-        }
-      }
-    );
-
-    // THEN check for existing session
-    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
-      setSession(currentSession);
-      setUser(currentSession?.user ?? null);
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      setUser(firebaseUser);
       
-      if (currentSession?.user) {
-        fetchProfile(currentSession.user.id);
-        fetchUserRoles(currentSession.user.id);
+      if (firebaseUser) {
+        // Get and store the auth token
+        const token = await firebaseUser.getIdToken();
+        localStorage.setItem('authToken', token);
+        
+        // Fetch user data
+        fetchProfile(firebaseUser.uid);
+        fetchUserRoles(firebaseUser.uid);
+      } else {
+        localStorage.removeItem('authToken');
+        setProfile(null);
+        setUserRoles([]);
       }
       
       setIsLoading(false);
     });
 
-    return () => {
-      subscription.unsubscribe();
-    };
+    return () => unsubscribe();
   }, []);
 
   // Sign up function
   const signUp = async (email: string, password: string, metadata: { first_name: string; last_name: string }) => {
     try {
-      // Clean up existing state
-      cleanupAuthState();
+      const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
       
-      // Attempt global sign out
-      try {
-        await supabase.auth.signOut({ scope: 'global' });
-      } catch (err) {
-        // Continue even if this fails
-      }
-      
-      const { data, error } = await supabase.auth.signUp({ 
-        email, 
-        password,
-        options: {
-          data: metadata
-        }
+      // Update Firebase profile
+      await updateProfile(firebaseUser, {
+        displayName: `${metadata.first_name} ${metadata.last_name}`
       });
-      
-      if (error) throw error;
-      
+
+      // Create profile in your MongoDB backend
+      await api.post('/profile', {
+        id: firebaseUser.uid,
+        first_name: metadata.first_name,
+        last_name: metadata.last_name,
+        email: firebaseUser.email
+      });
+
       toast({
-        title: "Sign up successful",
-        description: "Please check your email to verify your account.",
+        title: "Account created successfully",
+        description: "Welcome to Creed Academy!",
       });
       
-      navigate('/auth/verify-email');
+      navigate('/dashboard');
     } catch (error: any) {
       toast({
         title: "Sign up failed",
@@ -158,36 +128,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       });
     }
   };
-  
+
   // Sign in function
   const signIn = async (email: string, password: string) => {
     try {
-      // Clean up existing state
-      cleanupAuthState();
+      await signInWithEmailAndPassword(auth, email, password);
       
-      // Attempt global sign out
-      try {
-        await supabase.auth.signOut({ scope: 'global' });
-      } catch (err) {
-        // Continue even if this fails
-      }
-      
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
+      toast({
+        title: "Sign in successful",
+        description: "Welcome back!",
       });
       
-      if (error) throw error;
-      
-      if (data.user) {
-        toast({
-          title: "Sign in successful",
-          description: "Welcome back!",
-        });
-        
-        // Force page reload for a clean state
-        window.location.href = '/dashboard';
-      }
+      navigate('/dashboard');
     } catch (error: any) {
       toast({
         title: "Sign in failed",
@@ -196,23 +148,19 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       });
     }
   };
-  
+
   // Sign out function
   const signOut = async () => {
     try {
-      // Clean up auth state
-      cleanupAuthState();
-      
-      // Attempt global sign out
-      await supabase.auth.signOut({ scope: 'global' });
+      await firebaseSignOut(auth);
+      localStorage.removeItem('authToken');
       
       toast({
         title: "Signed out",
         description: "You have been successfully signed out.",
       });
       
-      // Force page reload for a clean state
-      window.location.href = '/';
+      navigate('/');
     } catch (error: any) {
       toast({
         title: "Sign out failed",
@@ -221,12 +169,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       });
     }
   };
-  
+
   // Refresh profile data
   const refreshProfile = async () => {
     if (user) {
-      await fetchProfile(user.id);
-      await fetchUserRoles(user.id);
+      await fetchProfile(user.uid);
+      await fetchUserRoles(user.uid);
     }
   };
 
@@ -235,7 +183,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       value={{
         user,
         profile,
-        session,
         userRoles,
         isLoading,
         signUp,

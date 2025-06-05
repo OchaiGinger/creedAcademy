@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
+import { api } from '@/lib/api';
 import { useToast } from '@/components/ui/use-toast';
 
 export function useEnrollment() {
@@ -24,12 +24,9 @@ export function useEnrollment() {
     try {
       // If studentId is provided, check if the current user is the parent of the student
       if (studentId && userRoles.includes('parent')) {
-        const { data: isParentOf } = await supabase.rpc('is_parent_of', {
-          parent_id: user.id,
-          student_id: studentId,
-        });
+        const { data: isParentOf } = await api.get(`/parent-student-check/${user.uid}/${studentId}`);
 
-        if (!isParentOf) {
+        if (!isParentOf.isParent) {
           toast({
             title: 'Permission denied',
             description: 'You can only enroll your children.',
@@ -40,7 +37,7 @@ export function useEnrollment() {
       }
 
       // If no studentId is provided and the user is a student, use their ID
-      const effectiveStudentId = studentId || (userRoles.includes('student') ? user.id : null);
+      const effectiveStudentId = studentId || (userRoles.includes('student') ? user.uid : null);
 
       if (!effectiveStudentId) {
         toast({
@@ -52,33 +49,21 @@ export function useEnrollment() {
       }
 
       // Check if the student is already enrolled
-      const { data: existingEnrollment } = await supabase
-        .from('enrollments')
-        .select('id')
-        .match({ student_id: effectiveStudentId, course_id: courseId })
-        .single();
+      const { data: existingEnrollment } = await api.get(`/enrollments/check/${effectiveStudentId}/${courseId}`);
 
-      if (existingEnrollment) {
+      if (existingEnrollment.exists) {
         toast({
           title: 'Already enrolled',
           description: 'This student is already enrolled in this course.',
         });
-        return existingEnrollment;
+        return existingEnrollment.enrollment;
       }
 
       // Create the enrollment
-      const { data: enrollment, error } = await supabase
-        .from('enrollments')
-        .insert({
-          student_id: effectiveStudentId,
-          course_id: courseId,
-        })
-        .select()
-        .single();
-
-      if (error) {
-        throw error;
-      }
+      const { data: enrollment } = await api.post('/enrollments', {
+        student_id: effectiveStudentId,
+        course_id: courseId,
+      });
 
       toast({
         title: 'Enrollment successful',
@@ -89,7 +74,7 @@ export function useEnrollment() {
     } catch (error: any) {
       toast({
         title: 'Enrollment failed',
-        description: error.message || 'An error occurred during enrollment.',
+        description: error.response?.data?.message || 'An error occurred during enrollment.',
         variant: 'destructive',
       });
       return null;
@@ -103,34 +88,15 @@ export function useEnrollment() {
     if (!user) return [];
     
     try {
-      const effectiveStudentId = studentId || user.id;
+      const effectiveStudentId = studentId || user.uid;
       
-      const { data, error } = await supabase
-        .from('enrollments')
-        .select(`
-          id,
-          enrolled_at,
-          completed_at,
-          courses:course_id (
-            id,
-            title,
-            description,
-            thumbnail_url,
-            difficulty_level,
-            age_range
-          )
-        `)
-        .eq('student_id', effectiveStudentId);
-        
-      if (error) {
-        throw error;
-      }
+      const { data } = await api.get(`/enrollments/${effectiveStudentId}`);
       
       return data || [];
     } catch (error: any) {
       toast({
         title: 'Error fetching enrollments',
-        description: error.message || 'Failed to load enrollments',
+        description: error.response?.data?.message || 'Failed to load enrollments',
         variant: 'destructive',
       });
       return [];
