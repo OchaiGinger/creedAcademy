@@ -1,4 +1,3 @@
-
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
@@ -7,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, Users, Award, Star } from "lucide-react";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 
 // Fallback course data if DB fetch fails
 const fallbackCourseData = {
@@ -191,14 +190,7 @@ const CourseDetail = () => {
     queryFn: async () => {
       if (!courseId) return null;
       
-      const { data, error } = await supabase
-        .from('courses')
-        .select('*')
-        .eq('id', courseId)
-        .eq('is_published', true)
-        .single();
-      
-      if (error) throw error;
+      const { data } = await api.get(`/courses/${courseId}`);
       return data;
     },
     enabled: !!courseId

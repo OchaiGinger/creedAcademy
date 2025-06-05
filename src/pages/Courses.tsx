@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -8,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Code, BookOpen, Gamepad2, Database, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 
 const courseCategories = [
   {
@@ -143,24 +142,18 @@ const item = {
 const CoursesPage = () => {
   const navigate = useNavigate();
 
-  // Fetch courses from Supabase
+  // Fetch courses from API
   const { data: dbCourses, isLoading, isError } = useQuery({
     queryKey: ['courses'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('courses')
-        .select('*')
-        .eq('is_published', true)
-        .order('created_at', { ascending: false });
-      
-      if (error) throw error;
+      const { data } = await api.get('/courses');
       return data || [];
     }
   });
 
   // Transform database courses to match our component format
-  const transformedCourses = dbCourses?.map(course => ({
-    id: course.id, // Use the actual database ID
+  const transformedCourses = dbCourses?.map((course: any) => ({
+    id: course.id,
     title: course.title,
     category: course.age_range && parseInt(course.age_range.split('-')[0]) < 11 ? "kids" : "teens",
     level: course.difficulty_level || "Beginner",
@@ -250,7 +243,7 @@ const CoursesPage = () => {
             animate="show"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {displayCourses.map((course, index) => (
+            {displayCourses.map((course: any, index: number) => (
               <motion.div 
                 key={course.id || index} 
                 variants={item}

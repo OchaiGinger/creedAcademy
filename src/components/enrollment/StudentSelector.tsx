@@ -5,7 +5,7 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormValues } from "./enrollmentFormSchema";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 
 interface StudentSelectorProps {
   control: Control<FormValues>;
@@ -21,27 +21,10 @@ const StudentSelector = ({ control }: StudentSelectorProps) => {
     
     const fetchChildAccounts = async () => {
       try {
-        const { data, error } = await supabase
-          .from('parent_student_relationships')
-          .select(`
-            student_id,
-            students:profiles!parent_student_relationships_student_id_fkey (
-              id,
-              first_name,
-              last_name
-            )
-          `)
-          .eq('parent_id', user.id);
-        
-        if (error) throw error;
+        const { data } = await api.get(`/parent-children/${user.uid}`);
         
         if (data) {
-          const children = data.map(item => ({
-            id: item.student_id,
-            name: `${item.students.first_name} ${item.students.last_name}`,
-          }));
-          
-          setChildAccounts(children);
+          setChildAccounts(data);
         }
       } catch (error) {
         console.error('Error fetching child accounts:', error);

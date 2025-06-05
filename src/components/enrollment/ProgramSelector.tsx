@@ -4,7 +4,7 @@ import { Control } from "react-hook-form";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FormValues } from "./enrollmentFormSchema";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 
 interface ProgramSelectorProps {
   control: Control<FormValues>;
@@ -17,13 +17,7 @@ const ProgramSelector = ({ control }: ProgramSelectorProps) => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const { data, error } = await supabase
-          .from('courses')
-          .select('id, title')
-          .eq('is_published', true)
-          .order('title');
-        
-        if (error) throw error;
+        const { data } = await api.get('/courses');
         
         if (data) {
           setCourses(data);
