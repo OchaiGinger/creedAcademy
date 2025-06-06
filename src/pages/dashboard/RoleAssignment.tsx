@@ -24,9 +24,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Shield, CheckCircle } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/integrations/supabase/client";
+import { auth } from "@/lib/firebase";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { Card } from "@/components/ui/card";
+import { api } from "@/lib/api";
 
 const formSchema = z.object({
   userId: z.string().optional(),
@@ -52,29 +53,20 @@ const RoleAssignment = () => {
     setSuccess(false);
     
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      
-      if (!session?.access_token) {
+      if (!user) {
         throw new Error("Not authenticated");
       }
 
-      const response = await fetch("https://jjbfjgrokxsteojhjihn.supabase.co/functions/v1/assign-role", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({
-          role: values.role,
-          targetUserId: values.userId || undefined,  // If empty, assign to current user
-        }),
-      });
+      const token = await user.getIdToken();
 
-      const data = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to assign role");
-      }
+      const response = await api.post("/assign-role", {
+        role: values.role,
+        targetUserId: values.userId || undefined,  // If empty, assign to current user
+      }, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setSuccess(true);
       toast({

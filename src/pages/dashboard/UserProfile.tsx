@@ -1,11 +1,12 @@
+
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/components/ui/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
+import { api } from "@/lib/api";
 
 import {
   Form,
@@ -94,19 +95,14 @@ const UserProfile = () => {
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase
-        .from("profiles")
-        .update({
-          first_name: data.first_name,
-          last_name: data.last_name,
-          avatar_url: data.avatar_url,
-          bio: data.bio,
-          date_of_birth: data.date_of_birth ? new Date(data.date_of_birth).toISOString() : null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", user.id);
-
-      if (error) throw error;
+      const { data: updatedProfile } = await api.put(`/profile/${user.uid}`, { // Changed from user.id to user.uid
+        first_name: data.first_name,
+        last_name: data.last_name,
+        avatar_url: data.avatar_url,
+        bio: data.bio,
+        date_of_birth: data.date_of_birth ? new Date(data.date_of_birth).toISOString() : null,
+        updated_at: new Date().toISOString(),
+      });
 
       // Refresh the profile data
       await refreshProfile();

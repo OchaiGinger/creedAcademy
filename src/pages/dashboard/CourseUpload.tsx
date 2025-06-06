@@ -5,8 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/components/ui/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { api } from "@/lib/api";
 
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import {
@@ -89,10 +89,8 @@ const CourseUpload = () => {
     setIsSubmitting(true);
 
     try {
-      // The error is here - we need to ensure we're passing the data correctly
-      // Making sure title is explicitly included and format is correct
       const courseData = {
-        title: data.title, // Explicitly include title to satisfy the type requirement
+        title: data.title,
         description: data.description,
         age_range: data.age_range,
         difficulty_level: data.difficulty_level,
@@ -100,16 +98,10 @@ const CourseUpload = () => {
         price: data.price,
         is_free: data.is_free,
         is_published: data.is_published,
-        created_by: user.id,
+        created_by: user.uid, // Changed from user.id to user.uid
       };
       
-      const { data: course, error } = await supabase
-        .from("courses")
-        .insert(courseData)
-        .select()
-        .single();
-
-      if (error) throw error;
+      const { data: course } = await api.post("/courses", courseData);
 
       toast({
         title: "Course created successfully",

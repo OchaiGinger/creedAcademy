@@ -51,7 +51,7 @@ const EnrollmentForm = () => {
         return;
       }
       
-      let studentId = user.id;
+      let studentId = user.uid; // Changed from user.id to user.uid
       
       // If parent is enrolling a child
       if (userRoles.includes('parent') && data.studentId) {
