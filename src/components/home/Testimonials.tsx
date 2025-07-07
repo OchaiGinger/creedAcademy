@@ -9,7 +9,7 @@ const testimonials = [
     name: "David Okonkwo",
     role: "Web Development Graduate",
     image: "https://i.pravatar.cc/150?img=1",
-    quote: "CodeFusion Academy transformed my career. I went from knowing nothing about coding to landing a job as a junior developer in just 6 months!"
+    quote: "Creed Academy transformed my career. I went from knowing nothing about coding to landing a job as a junior developer in just 6 months!"
   },
   {
     name: "Amina Ibrahim",
@@ -21,7 +21,7 @@ const testimonials = [
     name: "Chijioke Eze",
     role: "Mobile App Development Graduate",
     image: "https://i.pravatar.cc/150?img=8",
-    quote: "The hands-on approach at CodeFusion Academy helped me develop real-world skills. I've now launched my own app with over 10,000 downloads."
+    quote: "The hands-on approach at Creed Academy helped me develop real-world skills. I've now launched my own app with over 10,000 downloads."
   },
   {
     name: "Ngozi Adeyemi",
@@ -68,7 +68,7 @@ const Testimonials = () => {
       <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our <span className="gradient-text">Students</span> Say</h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Hear from our students and parents about their experiences at CodeFusion Academy.
+          Hear from our students and parents about their experiences at Creed Academy.
         </p>
       </div>
 

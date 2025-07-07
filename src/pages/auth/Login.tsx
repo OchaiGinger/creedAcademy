@@ -23,7 +23,7 @@ const Login = () => {
       // If no error was thrown, assume sign in was successful
       toast({
         title: "Sign in successful",
-        description: "Welcome back to CodeFusion",
+        description: "Welcome back to Creed Academy",
       });
       navigate('/dashboard');
     } catch (error) {
@@ -43,7 +43,7 @@ const Login = () => {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center">
-            Welcome back to CodeFusion
+            Welcome back to Creed Academy
           </CardTitle>
           <CardDescription className="text-center">
             Enter your credentials to access your account

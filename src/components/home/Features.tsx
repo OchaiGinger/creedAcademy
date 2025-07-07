@@ -29,7 +29,7 @@ const Features = () => {
   return (
     <section className="section-container">
       <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Choose <span className="gradient-text">CodeFusion</span> Academy?</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Choose <span className="gradient-text">Creed</span> Academy?</h2>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
           We combine innovative teaching methodologies with practical skills development to create tech-savvy innovators.
         </p>

@@ -1,13 +1,19 @@
 
 import { useRef, useEffect } from 'react';
+import techCorpLogo from '@/assets/partners/techcorp-logo.png';
+import digitalSolutionsLogo from '@/assets/partners/digital-solutions-logo.png';
+import futureSystemsLogo from '@/assets/partners/future-systems-logo.png';
+import innovateLearningLogo from '@/assets/partners/innovate-learning-logo.png';
+import codeExcellenceLogo from '@/assets/partners/code-excellence-logo.png';
+import techMindsLogo from '@/assets/partners/tech-minds-logo.png';
 
 const partners = [
-  { name: "Tech Corp", logo: "https://via.placeholder.com/150x50?text=TechCorp" },
-  { name: "Digital Solutions", logo: "https://via.placeholder.com/150x50?text=DigitalSolutions" },
-  { name: "Future Systems", logo: "https://via.placeholder.com/150x50?text=FutureSystems" },
-  { name: "Innovate Learning", logo: "https://via.placeholder.com/150x50?text=InnovateLearning" },
-  { name: "Code Excellence", logo: "https://via.placeholder.com/150x50?text=CodeExcellence" },
-  { name: "Tech Minds", logo: "https://via.placeholder.com/150x50?text=TechMinds" },
+  { name: "Tech Corp", logo: techCorpLogo },
+  { name: "Digital Solutions", logo: digitalSolutionsLogo },
+  { name: "Future Systems", logo: futureSystemsLogo },
+  { name: "Innovate Learning", logo: innovateLearningLogo },
+  { name: "Code Excellence", logo: codeExcellenceLogo },
+  { name: "Tech Minds", logo: techMindsLogo },
 ];
 
 const Partners = () => {
@@ -25,7 +31,7 @@ const Partners = () => {
         <div className="relative overflow-hidden">
           <div 
             ref={marqueeRef}
-            className="flex gap-8 animate-[slide_30s_linear_infinite]"
+            className="flex gap-8 animate-slide"
             style={{
               width: "fit-content",
             }}

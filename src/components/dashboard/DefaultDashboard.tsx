@@ -17,7 +17,7 @@ const DefaultDashboard = () => {
             <div>
               <h3 className="text-xl font-semibold mb-2">Hello, {user?.email}</h3>
               <p className="text-gray-600">
-                Welcome to the CodeFusion Academy dashboard. This is your central hub for managing your learning experience.
+                Welcome to the Creed Academy dashboard. This is your central hub for managing your learning experience.
               </p>
             </div>
             <Button className="mt-4 md:mt-0" asChild>
