@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Layout from "@/components/layout/Layout";
@@ -7,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, Users, Award, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { api } from "@/lib/api";
+import EnrollmentDialog from "@/components/enrollment/EnrollmentDialog";
 
 // Fallback course data if DB fetch fails
 const fallbackCourseData = {
@@ -183,6 +185,7 @@ const fallbackCourseData = {
 const CourseDetail = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
 
   // Fetch course from database
   const { data: dbCourse, isLoading, isError } = useQuery({
@@ -259,12 +262,12 @@ const CourseDetail = () => {
   }
 
   const handleEnroll = () => {
-    // Scroll to enrollment form on homepage
-    navigate('/#enrollment');
+    setIsEnrollmentOpen(true);
   };
 
   return (
     <Layout>
+      <EnrollmentDialog open={isEnrollmentOpen} onOpenChange={setIsEnrollmentOpen} />
       <div className="bg-gradient-to-b from-white to-academy-light">
         <div className="container mx-auto px-4 py-8">
           <Button 
