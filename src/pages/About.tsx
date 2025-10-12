@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { GraduationCap, Users, BookOpen, School } from "lucide-react";
+import EnrollmentDialog from "@/components/enrollment/EnrollmentDialog";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -76,6 +77,8 @@ const CountUpStat = ({ end, suffix = "", duration = 2000 }) => {
 };
 
 const AboutPage = () => {
+  const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
+  
   const teamMembers = [
     {
       name: "John Omaji",
@@ -112,6 +115,7 @@ const AboutPage = () => {
 
   return (
     <Layout>
+      <EnrollmentDialog open={isEnrollmentOpen} onOpenChange={setIsEnrollmentOpen} />
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-white to-academy-light">
         <div className="container mx-auto px-4 md:px-8 py-16 md:py-24">
@@ -327,7 +331,11 @@ const AboutPage = () => {
             <p className="text-xl mb-8 max-w-3xl mx-auto">
               Help your child discover the joy of creating with code in our fun, supportive learning environment.
             </p>
-            <Button size="lg" className="bg-white text-academy-primary hover:bg-gray-100">
+            <Button 
+              size="lg" 
+              className="bg-white text-academy-primary hover:bg-gray-100"
+              onClick={() => setIsEnrollmentOpen(true)}
+            >
               Enroll Today
             </Button>
           </motion.div>

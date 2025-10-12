@@ -1,12 +1,19 @@
 
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import EnrollmentDialog from "@/components/enrollment/EnrollmentDialog";
 
 const Hero = () => {
+  const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
+  const navigate = useNavigate();
   return (
-    <section className="bg-gradient-to-r from-academy-light to-white py-16 md:py-24 overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8">
+    <>
+      <EnrollmentDialog open={isEnrollmentOpen} onOpenChange={setIsEnrollmentOpen} />
+      <section className="bg-gradient-to-r from-academy-light to-white py-16 md:py-24 overflow-hidden">
+        <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
@@ -17,10 +24,17 @@ const Hero = () => {
               Transform your future with our innovative curriculum designed for all ages.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="btn-primary text-lg flex items-center gap-2">
+              <Button 
+                className="btn-primary text-lg flex items-center gap-2"
+                onClick={() => setIsEnrollmentOpen(true)}
+              >
                 Get Started <ArrowRight size={18} />
               </Button>
-              <Button variant="outline" className="text-lg border-2 border-academy-primary text-academy-primary hover:bg-academy-primary/5">
+              <Button 
+                variant="outline" 
+                className="text-lg border-2 border-academy-primary text-academy-primary hover:bg-academy-primary/5"
+                onClick={() => navigate('/courses')}
+              >
                 Explore Courses
               </Button>
             </div>
@@ -37,6 +51,7 @@ const Hero = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 
