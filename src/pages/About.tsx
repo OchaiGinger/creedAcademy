@@ -1,4 +1,4 @@
-
+import { useState, useEffect, useRef } from 'react';
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,7 +10,7 @@ const staggerContainer = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2
+      staggerChildren: 0.15
     }
   }
 };
@@ -18,6 +18,61 @@ const staggerContainer = {
 const item = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0 }
+};
+
+const CountUpStat = ({ end, suffix = "", duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const countRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          
+          const startTime = Date.now();
+          const numericEnd = typeof end === 'string' ? parseInt(end.replace(/,/g, '')) : end;
+          
+          const animate = () => {
+            const currentTime = Date.now();
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+            const currentCount = Math.floor(easeOutQuart * numericEnd);
+            
+            setCount(currentCount);
+            
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setCount(numericEnd);
+            }
+          };
+          
+          animate();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (countRef.current) {
+      observer.observe(countRef.current);
+    }
+
+    return () => {
+      if (countRef.current) {
+        observer.unobserve(countRef.current);
+      }
+    };
+  }, [end, duration, hasAnimated]);
+
+  return (
+    <span ref={countRef}>
+      {count.toLocaleString()}{suffix}
+    </span>
+  );
 };
 
 const AboutPage = () => {
@@ -29,30 +84,30 @@ const AboutPage = () => {
       description: "With over 10 years in tech education, John is passionate about making coding accessible to kids."
     },
     {
-      name: "Michael Chen",
+      name: "Ruth John",
       role: "Curriculum Director",
       image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-      description: "Michael designs our fun learning paths that keep students engaged while building real skills."
+      description: "Ruth designs our fun learning paths that keep students engaged while building real skills."
     },
     {
-      name: "Adeola Ogunleye",
+      name: "Ochai Michael",
       role: "Game Design Instructor",
       image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-      description: "Adeola brings gaming concepts to life, helping students create their own interactive worlds."
+      description: "Ochai brings gaming concepts to life, helping students create their own interactive worlds."
     },
-    {
-      name: "Daniel Rodriguez",
-      role: "Web Development Coach",
-      image: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
-      description: "Daniel guides our teen students through the exciting journey of building their first websites."
-    }
+    // {
+    //   name: "Daniel Rodriguez",
+    //   role: "Web Development Coach",
+    //   image: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    //   description: "Daniel guides our teen students through the exciting journey of building their first websites."
+    // }
   ];
 
   const stats = [
-    { number: "3,000+", label: "Students Taught", icon: <Users className="h-6 w-6 text-academy-primary" /> },
-    { number: "24", label: "Engaging Courses", icon: <BookOpen className="h-6 w-6 text-academy-secondary" /> },
-    { number: "14", label: "Partner Schools", icon: <School className="h-6 w-6 text-academy-tertiary" /> },
-    { number: "97%", label: "Student Satisfaction", icon: <GraduationCap className="h-6 w-6 text-academy-primary" /> }
+    { number: 3000, suffix: "+", label: "Students Taught", icon: <Users className="h-6 w-6" />, color: "from-academy-primary to-academy-secondary" },
+    { number: 24, suffix: "", label: "Engaging Courses", icon: <BookOpen className="h-6 w-6" />, color: "from-academy-secondary to-academy-tertiary" },
+    { number: 14, suffix: "", label: "Partner Schools", icon: <School className="h-6 w-6" />, color: "from-academy-tertiary to-academy-primary" },
+    { number: 97, suffix: "%", label: "Student Satisfaction", icon: <GraduationCap className="h-6 w-6" />, color: "from-academy-primary to-academy-tertiary" }
   ];
 
   return (
@@ -98,27 +153,50 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 md:px-8">
+      {/* Enhanced Stats Section */}
+      <section className="py-20 bg-gradient-to-b from-white via-academy-light/30 to-white relative overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-academy-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-academy-secondary/5 rounded-full blur-3xl"></div>
+        
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           <motion.div 
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8"
           >
             {stats.map((stat, index) => (
               <motion.div 
                 key={index}
                 variants={item}
-                className="text-center"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="relative group"
               >
-                <div className="bg-academy-light w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4">
-                  {stat.icon}
+                <div className="relative bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                  {/* Gradient background on hover */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`}></div>
+                  
+                  {/* Icon container with gradient */}
+                  <div className={`bg-gradient-to-br ${stat.color} w-14 h-14 md:w-16 md:h-16 rounded-xl mx-auto flex items-center justify-center mb-4 shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-110`}>
+                    <div className="text-white">
+                      {stat.icon}
+                    </div>
+                  </div>
+                  
+                  {/* Number with count-up animation */}
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 bg-gradient-to-r from-academy-primary via-academy-secondary to-academy-tertiary bg-clip-text text-transparent">
+                    <CountUpStat end={stat.number} suffix={stat.suffix} duration={2500} />
+                  </h3>
+                  
+                  {/* Label */}
+                  <p className="text-gray-600 font-medium text-sm md:text-base">{stat.label}</p>
+                  
+                  {/* Decorative corner accent */}
+                  <div className={`absolute top-0 right-0 w-20 h-20 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-10 rounded-bl-full transition-opacity duration-300`}></div>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-2 gradient-text">{stat.number}</h3>
-                <p className="text-gray-600">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -207,7 +285,7 @@ const AboutPage = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {teamMembers.map((member, index) => (
               <motion.div 

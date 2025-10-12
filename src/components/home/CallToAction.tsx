@@ -16,7 +16,7 @@ const CallToAction = () => {
               <Button className="bg-white text-academy-primary hover:bg-white/90 text-lg flex items-center gap-2">
                 Enroll Today <ArrowRight size={18} />
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-white/10">
+              <Button variant="outline" className="border-white bg-white text-academy-primary hover:bg-white/10">
                 Schedule a Visit
               </Button>
             </div>

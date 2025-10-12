@@ -269,7 +269,7 @@ const ContactPage = () => {
                     </p>
                     <Button 
                       variant="outline" 
-                      className="border-white text-white hover:bg-white hover:text-academy-primary"
+                      className="border-white text-academy-primary hover:bg-white hover:border-academy-primary"
                       onClick={() => document.querySelector('button[aria-label="Open chat"]')?.dispatchEvent(new MouseEvent('click'))}
                     >
                       Start Chatting

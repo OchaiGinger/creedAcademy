@@ -66,7 +66,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-bold mb-4">Contact Us</h3>
             <address className="not-italic">
-              <p className="text-gray-300 mb-2">Kurudu Army State</p>
+              <p className="text-gray-300 mb-2">Kurudu Army Estate</p>
               <p className="text-gray-300 mb-2">Abuja, Nigeria</p>
               <p className="text-gray-300 mb-2">Email: johnomaji9@gmail.com</p>
               <p className="text-gray-300">Phone: +2349028139361</p>
