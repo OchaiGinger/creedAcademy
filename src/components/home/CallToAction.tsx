@@ -1,10 +1,15 @@
-
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import EnrollmentDialog from "@/components/enrollment/EnrollmentDialog";
 
 const CallToAction = () => {
+  const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
+
   return (
-    <section className="bg-gradient-to-r from-academy-primary to-academy-tertiary text-white py-16 md:py-20">
+    <>
+      <EnrollmentDialog open={isEnrollmentOpen} onOpenChange={setIsEnrollmentOpen} />
+      <section className="bg-gradient-to-r from-academy-primary to-academy-tertiary text-white py-16 md:py-20">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div>
@@ -13,7 +18,10 @@ const CallToAction = () => {
               Join thousands of students who have transformed their careers and future through our innovative tech education programs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="bg-white text-academy-primary hover:bg-white/90 text-lg flex items-center gap-2">
+              <Button 
+                onClick={() => setIsEnrollmentOpen(true)}
+                className="bg-white text-academy-primary hover:bg-white/90 text-lg flex items-center gap-2"
+              >
                 Enroll Today <ArrowRight size={18} />
               </Button>
               <Button variant="outline" className="border-white bg-white text-academy-primary hover:bg-white/10">
@@ -52,6 +60,7 @@ const CallToAction = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

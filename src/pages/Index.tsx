@@ -7,7 +7,6 @@ import Testimonials from "@/components/home/Testimonials";
 import CallToAction from "@/components/home/CallToAction";
 import Stats from "@/components/home/Stats";
 import Partners from "@/components/home/Partners";
-import EnrollmentForm from "@/components/enrollment/EnrollmentForm";
 
 const Index = () => {
   return (
@@ -19,7 +18,6 @@ const Index = () => {
       <CallToAction />
       <Testimonials />
       <Partners />
-      <EnrollmentForm />
     </Layout>
   );
 };
