@@ -27,6 +27,13 @@ const Chatbot = () => {
   // Initialize the improved matcher
   const matcher = new ChatbotMatcher();
 
+  // Listen for custom event to open chatbot
+  React.useEffect(() => {
+    const handleOpenChat = () => setIsOpen(true);
+    window.addEventListener('openChatbot', handleOpenChat);
+    return () => window.removeEventListener('openChatbot', handleOpenChat);
+  }, []);
+
   const handleSend = () => {
     if (!inputValue.trim()) return;
 

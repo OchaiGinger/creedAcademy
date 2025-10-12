@@ -270,7 +270,7 @@ const ContactPage = () => {
                     <Button 
                       variant="outline" 
                       className="border-white text-academy-primary hover:bg-white hover:border-academy-primary"
-                      onClick={() => document.querySelector('button[aria-label="Open chat"]')?.dispatchEvent(new MouseEvent('click'))}
+                      onClick={() => window.dispatchEvent(new Event('openChatbot'))}
                     >
                       Start Chatting
                     </Button>
@@ -316,7 +316,7 @@ const ContactPage = () => {
             <Button 
               size="lg" 
               className="bg-white text-academy-secondary hover:bg-gray-100"
-              onClick={() => document.querySelector('button[aria-label="Open chat"]')?.dispatchEvent(new MouseEvent('click'))}
+              onClick={() => window.dispatchEvent(new Event('openChatbot'))}
             >
               Chat With Us
             </Button>
