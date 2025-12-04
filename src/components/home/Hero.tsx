@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +23,7 @@ const Hero = () => {
               Learn coding and technology skills from industry experts. 
               Transform your future with our innovative curriculum designed for all ages.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <Button 
                 className="btn-primary text-lg flex items-center gap-2"
                 onClick={() => setIsEnrollmentOpen(true)}
@@ -38,6 +38,21 @@ const Hero = () => {
                 Explore Courses
               </Button>
             </div>
+            
+            {/* Quiz CTA */}
+            <motion.div 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-academy-primary/10 to-academy-secondary/10 border border-academy-primary/20 rounded-full px-4 py-2 cursor-pointer hover:from-academy-primary/20 hover:to-academy-secondary/20 transition-all"
+              onClick={() => navigate('/tech-quiz')}
+            >
+              <Sparkles className="w-5 h-5 text-academy-secondary" />
+              <span className="text-sm font-medium text-academy-dark">
+                Not sure which path to take? <span className="text-academy-primary font-semibold">Take our free quiz!</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-academy-primary" />
+            </motion.div>
           </div>
           <div className="order-1 lg:order-2 relative">
             <div className="absolute -top-10 -right-10 w-72 h-72 bg-academy-secondary/10 rounded-full blur-3xl"></div>
