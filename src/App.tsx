@@ -32,6 +32,7 @@ import AffiliatePolicy from "./pages/AffiliatePolicy";
 import FAQs from "./pages/FAQs";
 import Blog from "./pages/Blog";
 import Scholarships from "./pages/Scholarships";
+import TechQuiz from "./pages/TechQuiz";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ const App = () => (
             <Route path="/faqs" element={<FAQs />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/scholarships" element={<Scholarships />} />
+            <Route path="/tech-quiz" element={<TechQuiz />} />
             
             {/* Auth routes */}
             <Route path="/auth/login" element={<Login />} />
