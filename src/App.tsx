@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
-// Clerk removed for now
+import { ClerkProvider } from "@clerk/clerk-react";
 
 // Pages
 import Index from "./pages/Index";
@@ -45,78 +45,82 @@ const queryClient = new QueryClient();
 // Initialize Convex client
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
 
+const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+
 const AppContent = () => (
-  <ConvexProvider client={convex}>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          {/* AuthProvider removed for now */}
-          <Routes>
-            {/* Public routes */}
-            <Route path="/" element={<Index />} />
-            <Route path="/courses" element={<CoursesPage />} />
-            <Route path="/courses/:courseId" element={<CourseDetail />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
+  <ClerkProvider publishableKey={clerkPublishableKey}>
+    <ConvexProvider client={convex}>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            {/* AuthProvider removed for now */}
+            <Routes>
+              {/* Public routes */}
+              <Route path="/" element={<Index />} />
+              <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/courses/:courseId" element={<CourseDetail />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
 
-            {/* New public pages */}
-            <Route path="/earn-program" element={<EarnProgram />} />
-            <Route path="/resources" element={<Resources />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/affiliate-policy" element={<AffiliatePolicy />} />
-            <Route path="/faqs" element={<FAQs />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/scholarships" element={<Scholarships />} />
-            <Route path="/tech-quiz" element={<TechQuiz />} />
-            <Route path="/admin/results" element={<AdminDashboard />} />
-            <Route path="/survey" element={<SurveyPage />} />
-            <Route path="/seed-courses" element={<SeedCourses />} />
-            <Route path="/test-quiz-save" element={<TestQuizSave />} />
-            <Route path="/debug" element={<Debug />} />
+              {/* New public pages */}
+              <Route path="/earn-program" element={<EarnProgram />} />
+              <Route path="/resources" element={<Resources />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/affiliate-policy" element={<AffiliatePolicy />} />
+              <Route path="/faqs" element={<FAQs />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/scholarships" element={<Scholarships />} />
+              <Route path="/tech-quiz" element={<TechQuiz />} />
+              <Route path="/admin/results" element={<AdminDashboard />} />
+              <Route path="/survey" element={<SurveyPage />} />
+              <Route path="/seed-courses" element={<SeedCourses />} />
+              <Route path="/test-quiz-save" element={<TestQuizSave />} />
+              <Route path="/debug" element={<Debug />} />
 
-            {/* Auth routes */}
-            <Route path="/auth/login" element={<Login />} />
-            <Route path="/auth/register" element={<Register />} />
-            <Route path="/auth/verify-email" element={<VerifyEmail />} />
+              {/* Auth routes */}
+              <Route path="/auth/login" element={<Login />} />
+              <Route path="/auth/register" element={<Register />} />
+              <Route path="/auth/verify-email" element={<VerifyEmail />} />
 
-            {/* Protected routes */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/dashboard/settings" element={<UserProfile />} />
-              <Route path="/dashboard/certificates" element={<Certificates />} />
-              <Route path="/dashboard/role-assignment" element={<RoleAssignment />} />
+              {/* Protected routes */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard/settings" element={<UserProfile />} />
+                <Route path="/dashboard/certificates" element={<Certificates />} />
+                <Route path="/dashboard/role-assignment" element={<RoleAssignment />} />
 
-              {/* Admin routes */}
-              <Route element={<ProtectedRoute requiredRoles={['admin']} />}>
-                <Route path="/dashboard/courses/upload" element={<CourseUpload />} />
+                {/* Admin routes */}
+                <Route element={<ProtectedRoute requiredRoles={['admin']} />}>
+                  <Route path="/dashboard/courses/upload" element={<CourseUpload />} />
+                </Route>
+
+                {/* Instructor routes */}
+                <Route element={<ProtectedRoute requiredRoles={['instructor']} />}>
+                  {/* Add instructor routes here */}
+                </Route>
+
+                {/* Parent routes */}
+                <Route element={<ProtectedRoute requiredRoles={['parent']} />}>
+                  {/* Add parent routes here */}
+                </Route>
+
+                {/* Student routes */}
+                <Route element={<ProtectedRoute requiredRoles={['student']} />}>
+                  {/* Add student routes here */}
+                </Route>
               </Route>
 
-              {/* Instructor routes */}
-              <Route element={<ProtectedRoute requiredRoles={['instructor']} />}>
-                {/* Add instructor routes here */}
-              </Route>
-
-              {/* Parent routes */}
-              <Route element={<ProtectedRoute requiredRoles={['parent']} />}>
-                {/* Add parent routes here */}
-              </Route>
-
-              {/* Student routes */}
-              <Route element={<ProtectedRoute requiredRoles={['student']} />}>
-                {/* Add student routes here */}
-              </Route>
-            </Route>
-
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          {/* </AuthProvider> */}
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </ConvexProvider>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            {/* </AuthProvider> */}
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ConvexProvider>
+  </ClerkProvider>
 );
 
 const App = () => (

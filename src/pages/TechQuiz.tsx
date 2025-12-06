@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
+import { useUser } from "@clerk/clerk-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,15 @@ const AI_GATEWAY_URL = "http://localhost:8787";
 
 const TechQuiz = () => {
   const navigate = useNavigate();
+  const { user, isSignedIn } = useUser();
   const saveQuizToConvex = useMutation(api.users.saveQuizResult);
+
+  // Fetch user data from Convex if logged in
+  const userEmail = user?.emailAddresses[0]?.emailAddress || "";
+  const convexUser = useQuery(
+    api.users.getUserProfile,
+    userEmail ? { email: userEmail } : "skip"
+  );
 
   const [stage, setStage] = useState<QuizStage>("intro");
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -35,6 +44,25 @@ const TechQuiz = () => {
   const [analysisResult, setAnalysisResult] = useState<any | null>(null);
   const [recommendations, setRecommendations] = useState<any[] | null>(null);
   const [saveStatus, setSaveStatus] = useState<{ success: boolean, message: string } | null>(null);
+
+  // Pre-populate form with Clerk user data if logged in
+  useEffect(() => {
+    if (isSignedIn && user) {
+      setEmail(user.emailAddresses[0]?.emailAddress || "");
+      setFirstName(user.firstName || "");
+    }
+  }, [isSignedIn, user]);
+
+  // Load previous quiz data if user has taken quiz before
+  useEffect(() => {
+    if (convexUser) {
+      console.log("📋 Loaded user data from Convex:", convexUser);
+      // Pre-populate recommendations if user has taken quiz before
+      if (convexUser.recommendations) {
+        setRecommendations(convexUser.recommendations);
+      }
+    }
+  }, [convexUser]);
 
   // Fetch AI-generated questions on mount
   useEffect(() => {
@@ -283,6 +311,31 @@ const TechQuiz = () => {
                     >
                       {loading ? "Loading questions..." : "Start Quiz"} <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
+
+                    {isSignedIn ? (
+                      <div className="text-sm text-muted-foreground">
+                        ✅ Signed in as <span className="font-semibold text-foreground">{user?.firstName}</span>
+                        {convexUser?.recommendations && convexUser.recommendations.length > 0 && (
+                          <div className="mt-2 text-xs text-accent">
+                            📊 You've already taken this quiz. Taking it again will update your results.
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-center space-y-2">
+                        <p className="text-sm text-muted-foreground">
+                          Sign in to save your quiz results and track progress
+                        </p>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => navigate("/auth/login")}
+                          className="w-full"
+                        >
+                          Sign In with Clerk
+                        </Button>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -407,26 +460,28 @@ const TechQuiz = () => {
                       <div className="space-y-2 text-left">
                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
                           <User className="w-4 h-4 text-muted-foreground" />
-                          First Name
+                          First Name {isSignedIn && <span className="text-xs text-accent">✓ From Clerk</span>}
                         </label>
                         <Input
                           type="text"
                           placeholder="Enter your first name"
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
+                          disabled={isSignedIn}
                           className="h-12"
                         />
                       </div>
                       <div className="space-y-2 text-left">
                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
                           <Mail className="w-4 h-4 text-muted-foreground" />
-                          Email Address
+                          Email Address {isSignedIn && <span className="text-xs text-accent">✓ From Clerk</span>}
                         </label>
                         <Input
                           type="email"
                           placeholder="Enter your email address"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
+                          disabled={isSignedIn}
                           className="h-12"
                         />
                       </div>
