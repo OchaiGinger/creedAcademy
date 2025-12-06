@@ -1,0 +1,76 @@
+[
+  {
+    "id": "user_1764991591824",
+    "email": "samuelgingermichaelochai@gmail.com",
+    "fullName": "aa",
+    "recommendedCourseNames": [],
+    "analysis": {
+      "strengths": [],
+      "weaknesses": [],
+      "interestTags": [],
+      "kidFriendlySummary": ""
+    },
+    "createdAt": "2025-12-06T03:26:31.824Z",
+    "updatedAt": "2025-12-06T03:26:31.824Z"
+  },
+  {
+    "id": "user_1764991684632",
+    "email": "ochaigingermichael@gmail.com",
+    "fullName": "ocha",
+    "recommendedCourseNames": [
+      "Robotics Basics",
+      "Intro to Game Dev (Scratch)",
+      "Beginner Python: Games and Fun"
+    ],
+    "analysis": {
+      "strengths": [
+        {
+          "topic": "robotics",
+          "score": 1
+        },
+        {
+          "topic": "game-development",
+          "score": 1
+        },
+        {
+          "topic": "programming-basics",
+          "score": 1
+        },
+        {
+          "topic": "networking",
+          "score": 1
+        },
+        {
+          "topic": "digital-media",
+          "score": 1
+        },
+        {
+          "topic": "cybersecurity",
+          "score": 1
+        },
+        {
+          "topic": "technical-support",
+          "score": 1
+        },
+        {
+          "topic": "web-development",
+          "score": 1
+        }
+      ],
+      "weaknesses": [],
+      "interestTags": [
+        "robotics",
+        "game-development",
+        "programming-basics",
+        "networking",
+        "digital-media",
+        "cybersecurity",
+        "technical-support",
+        "web-development"
+      ],
+      "kidFriendlySummary": "You love building robots, creating games, coding puzzles, exploring how devices talk, making digital art, keeping computers safe, and helping friends with tech."
+    },
+    "createdAt": "2025-12-06T03:28:04.632Z",
+    "updatedAt": "2025-12-06T03:28:04.632Z"
+  }
+]
