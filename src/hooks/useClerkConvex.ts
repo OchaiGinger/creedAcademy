@@ -1,4 +1,4 @@
-import { useQuery } from 'convex/react';
+import { useQuery, useMutation } from 'convex/react';
 import { useUser, useAuth as useClerkAuth } from '@clerk/clerk-react';
 import { api } from "../../convex/_generated/api";
 
@@ -25,11 +25,12 @@ export const useClerkUser = () => {
  */
 export const useConvexUserProfile = () => {
     const { user } = useUser();
+    const userEmail = user?.emailAddresses[0]?.emailAddress || "";
 
-    // Query user profile from Convex - adjust based on your schema
+    // Query user profile from Convex by email
     const userProfile = useQuery(
-        api.users?.getProfile || null,
-        user?.id ? { clerkId: user.id } : 'skip'
+        api.users.getUserProfile,
+        userEmail ? { email: userEmail } : "skip"
     );
 
     return userProfile;
@@ -40,24 +41,32 @@ export const useConvexUserProfile = () => {
  * Call this in your sign-up page
  */
 export const useSyncUserToConvex = () => {
-    const { user } = useUser();
-    const { isLoaded } = useClerkAuth();
+    const { user, isLoaded } = useClerkAuth();
+    const saveQuizResult = useMutation(api.users.saveQuizResult);
 
     const syncUser = async () => {
         if (!user || !isLoaded) return;
 
         try {
-            // This will depend on your Convex mutation setup
-            // Example mutation call:
-            // await mutation(api.users.createOrUpdateUser, {
-            //   clerkId: user.id,
-            //   email: user.emailAddresses[0]?.emailAddress,
-            //   fullName: user.fullName,
-            //   imageUrl: user.imageUrl,
-            // });
-            console.log('User synced to Convex:', user.id);
+            const userEmail = (user as any)?.emailAddresses?.[0]?.emailAddress;
+            const fullName = (user as any)?.fullName || "";
+
+            if (!userEmail) {
+                console.warn('No email found for user');
+                return;
+            }
+
+            // Sync user to Convex using saveQuizResult mutation
+            const result = await saveQuizResult({
+                email: userEmail,
+                fullName: fullName,
+                recommendedCourseNames: [],
+            });
+
+            console.log('✅ User synced to Convex:', result);
+            return result;
         } catch (error) {
-            console.error('Failed to sync user:', error);
+            console.error('❌ Failed to sync user:', error);
         }
     };
 

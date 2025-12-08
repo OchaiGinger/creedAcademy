@@ -18,6 +18,8 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import VerifyEmail from "./pages/auth/VerifyEmail";
+import ClerkSignIn from "./pages/auth/ClerkSignIn";
+import ClerkSignUp from "./pages/auth/ClerkSignUp";
 import Dashboard from "./pages/dashboard/Dashboard";
 import CourseUpload from "./pages/dashboard/CourseUpload";
 import UserProfile from "./pages/dashboard/UserProfile";
@@ -81,8 +83,8 @@ const AppContent = () => (
               <Route path="/debug" element={<Debug />} />
 
               {/* Auth routes */}
-              <Route path="/auth/login" element={<Login />} />
-              <Route path="/auth/register" element={<Register />} />
+              <Route path="/auth/login" element={<ClerkSignIn />} />
+              <Route path="/auth/register" element={<ClerkSignUp />} />
               <Route path="/auth/verify-email" element={<VerifyEmail />} />
 
               {/* Protected routes */}
